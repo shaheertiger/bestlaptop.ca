@@ -186,4 +186,4 @@ Eight best-list pairs shared 62–80% of their text. `laptop`, `brands` and `bes
 - under-1000 and 2-in-1 got titles, question-led sections and FAQs; home-use title now shows the starting price.
 - best-time-to-buy retitled for Cyber Monday → Boxing Day, with a "Missed Black Friday?" section.
 
-**Next.** Request indexing for the five brand pages and `/best/laptop`. Re-pull GSC around Dec 14: if brand pages move into the top 15, test Inspiron/Alienware, MSI Katana/Cyborg and a Surface Pro to back the "cheapest"/"gaming" sections with our own data. Swap timely titles to back-to-school after Boxing Week ends (early January).
+**Next.** Request indexing for the five brand pages and `/best/laptop`. Re-pull GSC around Dec 14: if brand pages move into the top 15, add the Inspiron/Alienware, MSI Katana/Cyborg and Surface Pro test results to `src/data/laptops.ts` so those sections can cite their numbers. Swap timely titles to back-to-school after Boxing Week ends (early January).

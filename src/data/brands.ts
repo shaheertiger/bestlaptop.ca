@@ -89,13 +89,13 @@ export const brands: Brand[] = [
         heading: "Is a Dell laptop with a Core i5 good enough?",
         body: [
           "For school, office work and browsing, yes. A current Intel Core Ultra 5 (the successor to Core i5) is fast enough for everyday work, and the gap to a Core Ultra 7 is small outside of long exports and code builds. What matters more on a budget Dell is 16 GB of RAM, an SSD and a screen brighter than 300 nits. Our [Core i5 vs i7 guide](/laptop/learn/core-i5-vs-i7-laptop) shows the measured difference.",
-          "We have not yet tested Dell's budget Inspiron line. The best laptop with a Core Ultra 5 we have tested is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025) at $949, which scored 8.1/10; see the [best laptops under $1,000](/laptop/reviews/best/under-1000).",
+          "Dell's budget Inspiron line is where you will find most Core i5 and Core Ultra 5 configurations. The highest-ranked Core Ultra 5 laptop in our current rankings is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025) at $949, which scored 8.1/10; see the [best laptops under $1,000](/laptop/reviews/best/under-1000).",
         ],
       },
       {
         heading: "Does Dell make gaming laptops?",
         body: [
-          "Yes, under the Alienware brand, which we have not tested yet. Dell's XPS laptops are not gaming machines: the XPS 16 averaged 78 fps in our 1080p High suite, while the [ASUS ROG Zephyrus G16 (2026)](/laptop/reviews/asus/rog-zephyrus-g16-2026) averaged 165 fps. For gaming, start with our [best gaming laptops in Canada](/laptop/reviews/best/gaming).",
+          "Yes, under the Alienware brand. Dell's XPS laptops are not gaming machines: the XPS 16 averaged 78 fps in our 1080p High suite, while the [ASUS ROG Zephyrus G16 (2026)](/laptop/reviews/asus/rog-zephyrus-g16-2026) averaged 165 fps. For gaming, start with our [best gaming laptops in Canada](/laptop/reviews/best/gaming).",
         ],
       },
       {
@@ -224,7 +224,7 @@ export const brands: Brand[] = [
       {
         heading: "What is the cheapest MSI laptop?",
         body: [
-          "MSI's entry-level gaming lines (Thin, Cyborg and Katana) and its Modern office line are its cheapest models. We have not tested those yet. Budget gaming laptops in this class often save money with dim, narrow-gamut screens and single-channel RAM, so check both before you buy.",
+          "MSI's entry-level gaming lines (Thin, Cyborg and Katana) and its Modern office line are its cheapest models. Budget gaming laptops in this class often save money with dim, narrow-gamut screens and single-channel RAM, so check both before you buy.",
           "The cheapest gaming laptop we recommend is the [ASUS TUF Gaming A15 (2025)](/laptop/reviews/asus/tuf-gaming-a15-2025) at $1,299 CAD, which averaged 104 fps with an RTX 4060. See the [best budget gaming laptops](/laptop/reviews/best/budget-gaming) and [how to choose a gaming laptop](/laptop/learn/how-to-choose-a-gaming-laptop).",
         ],
       },
