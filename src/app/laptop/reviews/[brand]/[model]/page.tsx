@@ -58,34 +58,37 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
     .slice(0, 6);
   const rankings = laptopRankings(l);
 
+  // Product is the top-level entity with our editorial Review nested inside it. Google's
+  // product-snippet report reads the Product node; when the Product was only the Review's
+  // itemReviewed, Search Console flagged it as missing "review". No aggregateRating: we have
+  // no user ratings, and inventing one would violate Google's review-snippet guidelines.
   const reviewLd = {
     "@context": "https://schema.org",
-    "@type": "Review",
-    itemReviewed: {
-      "@type": "Product",
-      name: `${l.brand} ${l.model}`,
-      brand: { "@type": "Brand", name: l.brand },
-      category: "Laptop",
-      operatingSystem: l.os,
-      ...(amazonImage(l.id) ? { image: amazonImage(l.id) } : {}),
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "CAD",
-        lowPrice: lowestPrice(l),
-        highPrice: l.msrp,
-        offerCount: l.retailers.length,
-        availability: "https://schema.org/InStock",
-      },
+    "@type": "Product",
+    name: `${l.brand} ${l.model}`,
+    brand: { "@type": "Brand", name: l.brand },
+    category: "Laptop",
+    ...(amazonImage(l.id) ? { image: amazonImage(l.id) } : {}),
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "CAD",
+      lowPrice: lowestPrice(l),
+      highPrice: l.msrp,
+      offerCount: l.retailers.length,
+      availability: "https://schema.org/InStock",
     },
-    reviewRating: { "@type": "Rating", ratingValue: l.overall, bestRating: 10, worstRating: 1 },
-    // Pros and cons as structured notes (eligible for the pros/cons review snippet).
-    positiveNotes: { "@type": "ItemList", itemListElement: l.pros.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p })) },
-    negativeNotes: { "@type": "ItemList", itemListElement: l.cons.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c })) },
-    author: { "@type": "Organization", name: `${SITE.name} Test Team`, url: `${SITE.url}/about` },
-    publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon.svg` } },
-    datePublished: l.releaseDate,
-    dateModified: l.testedDate,
-    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] },
+    review: {
+      "@type": "Review",
+      name: `${l.brand} ${l.model} Review`,
+      reviewRating: { "@type": "Rating", ratingValue: l.overall, bestRating: 10, worstRating: 1 },
+      // Pros and cons as structured notes (eligible for the pros/cons review snippet).
+      positiveNotes: { "@type": "ItemList", itemListElement: l.pros.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p })) },
+      negativeNotes: { "@type": "ItemList", itemListElement: l.cons.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c })) },
+      author: { "@type": "Organization", name: `${SITE.name} Test Team`, url: `${SITE.url}/about` },
+      publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/icon.svg` } },
+      datePublished: l.releaseDate,
+      dateModified: l.testedDate,
+    },
   };
 
   // Data-driven FAQ: every answer carries this laptop's own measured numbers.
