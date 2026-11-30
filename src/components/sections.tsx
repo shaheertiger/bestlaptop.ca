@@ -119,7 +119,7 @@ export function TopPicks() {
   const slugs = ["gaming", "laptop", "budget", "student", "business", "windows", "macbook", "chromebook"];
   return (
     <section className="container-site py-10">
-      <SectionHeading title="Top Laptop Picks" href="/laptop/reviews/best/laptop" cta="All best lists" />
+      <SectionHeading title="Best Laptops of 2026: Top Picks" href="/laptop/reviews/best/laptop" cta="See the full 2026 ranking" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {slugs.map((slug) => {
           const cat = getBestCategory(slug)!;

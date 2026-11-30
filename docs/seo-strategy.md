@@ -168,3 +168,22 @@ Eight best-list pairs shared 62–80% of their text. `laptop`, `brands` and `bes
 - A "Ranked by …" line sits under every quick answer.
 
 **Result:** best-list median overlap 23.5% → 16.0%, worst pair 80% → 55%. No pair is above 60% (there were 8). The pairs left at about 50% come from the data, not the template: the only two laptops under $500 are the two Chromebooks, and three of the four laptops under $1,000 are Acers. They will separate as more laptops are tested.
+
+## November 30, 2026 update (Search Console, Nov 1–30 + last 24 h)
+
+**What the data showed.** Impressions went from ~70/day to 2,000–5,700/day after Nov 23 (new lists and guides got indexed), but average position slipped from ~20 to ~25 and clicks fell from 13–14/day (Nov 25, 27) to 4 (Nov 29) once Black Friday passed. Most of the new impressions are on page 2–4 with 0 clicks.
+
+| Working (double down) | Losing traffic (fix) |
+|---|---|
+| Framework brand page: pos 9.8, "framework laptop canada" pos 5.8. Canada-specific Q&A sections + CAD prices | "best laptops 2026" + "best laptop 2026": 1,027 impressions, pos ~11, 0 clicks |
+| Model-name queries rank 5–12 (Surface Laptop 7, Omen Transcend 14, Yoga 9i, Galaxy Book5 Pro, XPS 14) | Brand hubs with no content: Dell 1,041 impr / Microsoft 774 / Samsung 449 / Apple 431 / MSI 417, all 0 clicks |
+| under-1000 (pos 11, "best laptop under 1000 cad" pos 8.4) | 2-in-1: 600 impr, pos 17.9, 0 clicks, title said "2 Tested Picks" |
+| best-time-to-buy (pos 8.8), video-editing (most clicks of any list) | Timely Black Friday content expired on Nov 27 |
+
+**Changes.**
+- Applied the Framework brand-page pattern (CAD prices by retailer, "which model to buy", "cheapest", "vs" sections, FAQ) to Dell, Microsoft Surface, Samsung, Apple and MSI, with titles that match their queries ("dell i5 laptops", "surface laptop price", "samsung laptop canada", "apple laptop price", "cheapest msi laptop").
+- `/best/laptop` title now leads with "Best Laptops 2026" plus a "What are the best laptops of 2026?" answer; homepage section heading and link text point there.
+- under-1000 and 2-in-1 got titles, question-led sections and FAQs; home-use title now shows the starting price.
+- best-time-to-buy retitled for Cyber Monday → Boxing Day, with a "Missed Black Friday?" section.
+
+**Next.** Request indexing for the five brand pages and `/best/laptop`. Re-pull GSC around Dec 14: if brand pages move into the top 15, test Inspiron/Alienware, MSI Katana/Cyborg and a Surface Pro to back the "cheapest"/"gaming" sections with our own data. Swap timely titles to back-to-school after Boxing Week ends (early January).

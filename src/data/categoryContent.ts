@@ -87,10 +87,19 @@ export const metrics = {
 
 export const categoryContent: Record<string, Content> = {
   laptop: {
-    seoTitle: "Best Laptops in Canada (2026): Tested & Ranked by Our Lab",
+    // "best laptops 2026" / "best laptop 2026" are the site's largest queries
+    // (1,000+ impressions a month at position ~11): lead with the exact phrase.
+    seoTitle: `Best Laptops 2026 (Canada): ${laptops.filter((l) => l.status === "published").length} Tested & Ranked by Our Lab`,
     metric: metrics.battery,
     related: ["budget", "student", "gaming", "business", "macbook", "windows", "under-1000", "long-battery-life"],
     sections: [
+      {
+        heading: "What are the best laptops of 2026?",
+        body: [
+          "Ranked by our overall test score, the best laptops of 2026 are the [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) at 9.0/10, the [MacBook Air 13 (M5)](/laptop/reviews/apple/macbook-air-13-m5) at 8.6, and the [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4), [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) and [ASUS Zenbook A14 (2026)](/laptop/reviews/asus/zenbook-a14-2026) at 8.5. The Zenbook A14 is the best Windows laptop on the list: it weighs 0.98 kg and lasted 21 hours in our web battery test, the longest of any laptop we have tested.",
+          "The best value is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025): 8.1/10 for $949 CAD, with a 2880 × 1800 OLED screen and 13.8 hours of battery life.",
+        ],
+      },
       {
         heading: "What is the best laptop to buy in 2026?",
         body: [
@@ -501,7 +510,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   "home-use": {
-    seoTitle: "Best Laptops for Home Use in Canada (2026): Family & Everyday Picks",
+    seoTitle: "Best Laptops for Home Use in Canada (2026): Tested Picks from $449 CAD",
     metric: metrics.value,
     sort: (a, b) => b.overall + b.scores.value - (a.overall + a.scores.value),
     related: ["seniors", "budget", "under-1000", "watching-movies", "15-inch", "chromebook", "touchscreen", "student"],
@@ -652,9 +661,49 @@ export const categoryContent: Record<string, Content> = {
     ],
   },
   "under-1000": {
+    seoTitle: "Best Laptops Under $1,000 in Canada (2026): Tested Picks from $449 CAD",
     metric: metrics.value,
     rankedBy: "overall test score: the best laptop you can buy for $1,000 or less",
     related: ["under-500", "under-800", "under-1500", "budget", "student", "home-use"],
+    sections: [
+      {
+        heading: "What is the best laptop under $1,000 in Canada?",
+        body: [
+          "The [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025) at $949 CAD is the best laptop under $1,000 we have tested, and the only one in this budget to score above 8/10 (8.1). It has an Intel Core Ultra 5 226V, 16 GB of RAM, a 2880 × 1800 OLED screen covering 98% of DCI-P3, weighs 1.3 kg and lasted 13.8 hours in our web battery test. It was $949 at Best Buy Canada in our last price check.",
+        ],
+      },
+      {
+        heading: "What do you get for $1,000 versus $500?",
+        body: [
+          "Around $950 buys a premium-feeling Windows laptop: an OLED screen, 16 GB of RAM, a metal 1.3 kg body and a chip fast enough for light photo and video editing (the Swift Go 14 exported our test video in 9.8 minutes). Around $450 to $500 buys a good Chromebook: the [Acer Chromebook Plus 514](/laptop/reviews/acer/chromebook-plus-514-2025) ($449) lasted 16.2 hours, but it has 8 GB of RAM and runs ChromeOS, not Windows apps. The [Acer Aspire 5 15](/laptop/reviews/acer/aspire-5-15-2025) ($749) sits in between with a bigger 15.6-inch screen and upgradeable RAM and storage.",
+          "See the [best laptops under $500](/laptop/reviews/best/under-500) and [under $800](/laptop/reviews/best/under-800) if your budget is tighter.",
+        ],
+      },
+      {
+        heading: "Can you get a MacBook for under $1,000 in Canada?",
+        body: [
+          "Not new. The cheapest MacBook we tested, the [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4), was $1,349 CAD at Best Buy Canada. Students can lower that with Apple's education pricing, and certified refurbished MacBook Air models sometimes drop under $1,000; see [student laptop discounts](/laptop/learn/student-laptop-discounts-canada) and [refurbished laptops in Canada](/laptop/learn/refurbished-laptop-buying-guide-canada).",
+        ],
+      },
+      {
+        heading: "Can you get a gaming laptop for under $1,000?",
+        body: [
+          "Only on sale. The cheapest gaming laptop we recommend, the [ASUS TUF Gaming A15 (2025)](/laptop/reviews/asus/tuf-gaming-a15-2025), costs $1,299 CAD and averaged 104 fps in our 1080p High suite with an RTX 4060. None of the laptops on this list are built for gaming: the Swift Go 14 averaged 28 fps. See the [best budget gaming laptops](/laptop/reviews/best/budget-gaming).",
+        ],
+      },
+      {
+        heading: "When do laptops under $1,000 go on sale?",
+        body: [
+          "Black Friday, Boxing Day and back-to-school are when laptops normally priced at $1,100 to $1,500 drop under $1,000. Watch the [ASUS Zenbook 14 OLED](/laptop/reviews/asus/zenbook-14-oled-2025) ($1,499) and [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) during those sales. See [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada) and [the best time to buy a laptop in Canada](/laptop/learn/best-time-to-buy-a-laptop-in-canada).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is $1,000 enough for a good laptop in Canada?", a: "Yes. $949 CAD buys the Acer Swift Go 14, which scored 8.1/10 in our testing with an OLED screen, 16 GB of RAM and 13.8 hours of battery life." },
+      { q: "What is the best laptop under $1,000 CAD for students?", a: "The Acer Swift Go 14 ($949) for Windows software, or the Acer Chromebook Plus 514 ($449) if your school runs on Google Classroom or web apps. The Chromebook lasted 16.2 hours in our battery test." },
+      { q: "Should I buy a Chromebook or a Windows laptop under $1,000?", a: "Buy a Chromebook if you live in a browser and want to spend under $500. Buy Windows if you need full Microsoft Office, Adobe apps or programs your school or job requires." },
+      { q: "How much RAM should a laptop under $1,000 have?", a: "16 GB on Windows. 8 GB is enough on a Chromebook, but on Windows it slows down within a year or two of updates and browser tabs." },
+    ],
   },
   "under-800": {
     seoTitle: "Best Laptops Under $800 in Canada (2026): Tested Picks from $449",
@@ -709,7 +758,42 @@ export const categoryContent: Record<string, Content> = {
       { q: "Is the Acer Aspire 5 a good laptop?", a: "It is a good value laptop. It scored 9.0/10 for value with 16 GB RAM, upgradeable storage and plenty of ports, but its dim screen, 1.75 kg weight and 9.4-hour battery life are the trade-offs." },
     ],
   },
-  "2-in-1": { metric: metrics.screen, related: ["touchscreen", "photo-editing", "graphic-design", "teachers", "business", "student"] },
+  "2-in-1": {
+    seoTitle: "Best 2-in-1 Laptops in Canada (2026): Yoga 9i vs Spectre x360, Tested",
+    metric: metrics.screen,
+    related: ["touchscreen", "photo-editing", "graphic-design", "teachers", "business", "student"],
+    sections: [
+      {
+        heading: "What is the best 2-in-1 laptop in Canada?",
+        body: [
+          "The [Lenovo Yoga 9i 2-in-1 (2026)](/laptop/reviews/lenovo/yoga-9i-2-in-1-2026) is the best 2-in-1 we have tested at 8.2/10. It has an Intel Core Ultra 7 268V, 32 GB of RAM, a 14-inch OLED touchscreen that scored 9.1/10 for display, weighs 1.36 kg and lasted 14.2 hours in our web battery test. It was $1,999 CAD at Lenovo Canada and $1,949 at Costco in our last price check.",
+        ],
+      },
+      {
+        heading: "Lenovo Yoga 9i vs HP Spectre x360 14: which should you buy?",
+        body: [
+          "Buy the Yoga 9i for battery life and memory: it lasted 14.2 hours versus 11.0 for the [HP Spectre x360 14 (2025)](/laptop/reviews/hp/spectre-x360-14-2025) and has 32 GB of RAM versus 16 GB. Buy the Spectre x360 to save money: it was $1,849 at HP Canada and $1,799 at Costco, and its OLED screen scored 9.0/10, almost level with the Yoga. Full head-to-head: [Spectre x360 14 vs Yoga 9i](/laptop/compare/spectre-x360-14-2025-vs-yoga-9i-2-in-1-2026).",
+        ],
+      },
+      {
+        heading: "Is a 2-in-1 laptop worth it?",
+        body: [
+          "A 2-in-1 is worth it if you will use it as a tablet: handwritten notes, drawing with a pen, reading, or presenting in tent mode. The trade-offs are a heavier body than a clamshell of the same size and a glossy, reflective screen. If you only want to tap the screen occasionally, a normal touchscreen laptop such as the [Surface Laptop 7](/laptop/reviews/microsoft/surface-laptop-7-13) (16 hours of battery, 1.34 kg) is lighter and cheaper; see the [best touchscreen laptops](/laptop/reviews/best/touchscreen).",
+        ],
+      },
+      {
+        heading: "When are 2-in-1 laptops on sale in Canada?",
+        body: [
+          "Costco, Best Buy and the manufacturers' own stores discount 2-in-1s for Black Friday, Cyber Monday and Boxing Week. Costco already listed both picks below the brands' own prices in our last check. See [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "What is the difference between a 2-in-1 and a touchscreen laptop?", a: "A 2-in-1 has a 360° hinge or detachable keyboard so it can be used as a tablet, and usually supports a pen. A touchscreen laptop keeps the normal clamshell shape." },
+      { q: "Is a 2-in-1 laptop good for students?", a: "Yes, for students who take handwritten notes or draw. The Yoga 9i lasted 14.2 hours in our battery test, enough for a full day of classes." },
+      { q: "Do 2-in-1 laptops come with a pen?", a: "It depends on the model and retailer. Check the listing: some bundles include the pen, others sell it separately." },
+    ],
+  },
   programming: {
     metric: metrics.keyboard,
     sort: (a, b) => b.useCases.programming - a.useCases.programming || byOverall(a, b),

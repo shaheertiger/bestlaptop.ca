@@ -203,15 +203,22 @@ export const guides: Guide[] = [
   },
   {
     slug: "best-time-to-buy-a-laptop-in-canada",
-    title: "Best Time to Buy a Laptop in Canada (Black Friday 2026)",
+    title: "Best Time to Buy a Laptop in Canada (Cyber Monday to Boxing Day 2026)",
     h1: "When Is the Best Time to Buy a Laptop in Canada?",
-    excerpt: "The best months and sales events to buy a laptop in Canada, including Black Friday 2026 dates, and when to wait.",
+    excerpt: "The best months and sales events to buy a laptop in Canada: Cyber Monday, Boxing Day 2026 dates, back-to-school, and when to wait.",
     category: "Buying advice",
-    updated: "2026-11-25",
+    updated: "2026-11-30",
     readingTime: 5,
     answer:
-      "The best times to buy a laptop in Canada are Black Friday and Cyber Monday (late November), Boxing Day (late December), and back-to-school sales (July to early September). New models often launch in spring and fall, which discounts the previous generation.",
+      "The best times to buy a laptop in Canada are Black Friday and Cyber Monday (late November), Boxing Day (late December), and back-to-school sales (July to early September). In 2026, Cyber Monday is November 30 and Boxing Day is Saturday, December 26, with Boxing Week deals from about December 24 into early January. New models often launch in spring and fall, which discounts the previous generation.",
     sections: [
+      {
+        heading: "Missed Black Friday? What to do now",
+        body: [
+          "Black Friday 2026 (November 27) is over, but Cyber Monday deals run on November 30 and many retailers extend them through the first week of December. If the laptop you want is not at its lowest price, wait for Boxing Week: it starts around December 24 and is the next big sale before prices climb for back-to-school. Our [Boxing Day laptop deals guide](/laptop/learn/boxing-day-laptop-deals-canada) lists what to watch.",
+          "If you already bought on Black Friday, keep the receipt: Best Buy, Amazon.ca, Costco and Staples run extended holiday return windows, so if the price drops again before the window closes you may be able to return it and rebuy, or ask for a price adjustment. Check each retailer's current policy before you rely on it.",
+        ],
+      },
       { heading: "Major sale events", body: ["Black Friday and Boxing Day deliver the deepest discounts. Back-to-school season is strong for student laptops and Chromebooks."] },
       { heading: "Buy last year's model", body: ["When new models launch in spring and fall, retailers discount the outgoing generation, which is often the best value."] },
       {
@@ -232,6 +239,7 @@ export const guides: Guide[] = [
     faq: [
       { q: "Is Black Friday or Boxing Day better for laptops?", a: "Both are strong. Black Friday usually has more selection; Boxing Day can clear remaining stock at steep discounts." },
       { q: "When is Black Friday 2026 in Canada?", a: "Friday, November 27, 2026. Cyber Monday is November 30, and many Canadian retailers start laptop deals the week before." },
+      { q: "Is it better to buy a laptop on Cyber Monday or Boxing Day?", a: "Buy on Cyber Monday if the laptop you want is at its lowest price of the year. Otherwise wait for Boxing Week (from about December 24), which is usually better for clearing older stock and open-box units." },
       { q: "Should I buy a laptop on Black Friday or wait?", a: "Buy on Black Friday if the model you want hits its lowest price of the year. Wait if a new generation is due within a few months, or for Boxing Day if the deal is not deep enough." },
     ],
   },
