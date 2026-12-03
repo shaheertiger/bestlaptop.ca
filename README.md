@@ -18,7 +18,8 @@ npm run indexnow # submit all sitemap URLs to IndexNow (after the domain is live
 
 > `npm run indexnow` reads the live sitemap and pings IndexNow (Bing/Yandex). It
 > only succeeds once `bestlaptop.ca` is deployed and serving the key file at
-> `/85612cad3e794add8e4b33f466c6e10d.txt`. Override with `SITEMAP=…` or
+> `/fca915d5eab5ac83ee4cc982512af747.txt` (rotated Dec 3, 2026: Bing answered 403 to the old key
+> `85612cad…`, whose file stays published). Override with `SITEMAP=…` or
 > `INDEXNOW_KEY=…` env vars.
 
 `npm run bing:submit` (needs `BING_API_KEY`) sends sitemap URLs to Bing's URL
