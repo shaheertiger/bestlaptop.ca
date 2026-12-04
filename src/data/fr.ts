@@ -22,7 +22,7 @@ export const frenchLists: FrenchList[] = [
   {
     slug: "ordinateur-portable-pas-cher",
     enSlug: "budget",
-    title: "Meilleur ordinateur portable pas cher au Canada (2026) : nos choix testés",
+    title: "Meilleur ordinateur portable pas cher au Canada (2026)",
     h1: "Les meilleurs ordinateurs portables pas chers au Canada (2026)",
     nav: "Pas cher",
     subject: "ordinateur portable pas cher",
@@ -103,7 +103,7 @@ export const frenchLists: FrenchList[] = [
   {
     slug: "ordinateur-portable-tactile",
     enSlug: "touchscreen",
-    title: "Meilleur ordinateur portable tactile au Canada (2026), testé",
+    title: "Meilleur ordinateur portable tactile au Canada (2026)",
     h1: "Les meilleurs ordinateurs portables à écran tactile au Canada (2026)",
     nav: "Écran tactile",
     subject: "ordinateur portable tactile",

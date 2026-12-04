@@ -3,6 +3,21 @@
 // so every signal agrees.
 export const CONTENT_UPDATED = "2026-11-11";
 
+// Date the CAD retailer prices in src/data/laptops.ts were last checked. Shown
+// next to every price on pages that print "checked {date}". Bump it only after
+// re-checking the retailer prices, never as a routine date refresh.
+export const PRICES_CHECKED = "2026-06-14";
+
+/** "2026-06-14" -> "June 14, 2026" (en-CA, timezone-safe). */
+export function longDate(iso: string): string {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+/** "2026-12-04" -> "December 2026". */
+export function monthYearOf(iso: string): string {
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
 export const SITE = {
   name: "BestLaptop.ca",
   url: "https://bestlaptop.ca",

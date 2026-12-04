@@ -3,6 +3,7 @@ import type { Brand } from "@/lib/types";
 export const brands: Brand[] = [
   {
     slug: "apple",
+    updated: "2026-12-04",
     name: "Apple",
     overview:
       "Apple makes the MacBook Air and MacBook Pro, both built around Apple Silicon. The lineup is small but consistently leads on performance per watt, battery life, and display quality.",
@@ -62,6 +63,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "dell",
+    updated: "2026-12-04",
     name: "Dell",
     overview:
       "Dell makes the premium XPS line, business-focused Latitude laptops, and budget Inspiron models. The XPS line is known for compact, premium ultraportables.",
@@ -158,6 +160,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "microsoft",
+    updated: "2026-12-04",
     name: "Microsoft Surface",
     overview:
       "Microsoft's Surface line includes the Surface Laptop and Surface Pro. They are known for clean design, tall 3:2 displays, and tight Windows integration.",
@@ -201,6 +204,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "msi",
+    updated: "2026-12-04",
     name: "MSI",
     seoTitle: "MSI Laptops Canada (2026): Stealth 16 Tested, Prices & Cheapest MSI Gaming Laptops",
     overview: "MSI focuses on gaming and creator laptops, from the Stealth and Raider gaming lines to the Creator and Prestige series. In Canada MSI laptops sell mainly through Canada Computers, Best Buy and Amazon.ca rather than an MSI web store.",
@@ -243,6 +247,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "samsung",
+    updated: "2026-12-04",
     name: "Samsung",
     seoTitle: "Samsung Laptops Canada (2026): Galaxy Book5 Pro Tested, Price & Where to Buy",
     overview: "Samsung's Galaxy Book line offers thin, light laptops with excellent AMOLED displays and tight integration with Galaxy phones. In Canada they sell through Samsung's own store, Best Buy and Amazon.ca.",
@@ -287,8 +292,14 @@ export const brands: Brand[] = [
   { slug: "gigabyte", name: "Gigabyte", overview: "Gigabyte's Aorus and Aero lines target gamers and creators with high-performance hardware at competitive prices.", strengths: ["Competitive performance pricing", "Creator-focused Aero line", "High-refresh displays"], weaknesses: ["Bulky", "Average battery life", "Limited Canadian retail"], buyerProfile: "Performance buyers who want value.", bestUseCases: ["Gaming", "Creative work"], faq: [{ q: "Are Gigabyte laptops good value?", a: "Yes, they often undercut bigger brands on performance per dollar." }] },
   {
     slug: "framework",
+    updated: "2026-12-04",
     name: "Framework",
     seoTitle: "Framework Laptop Canada (2026): CAD Prices, Shipping & Tested Review",
+    // Answers the top clicking query ("framework laptop canada", #7) in the first sentence.
+    // Free shipping: Framework knowledge base. Duties: reported by Canadian buyers on
+    // Framework's community forum, not a published policy, hence the hedge.
+    lede:
+      "Yes, you can buy a Framework laptop in Canada: Framework sells the Laptop 12, 13 and 16 direct from its own online store with prices in CAD (the Laptop 13 we tested cost {price:framework-laptop-13-2025} CAD, checked {checked}), ships laptop orders free by FedEx, and adds GST/HST/PST at checkout. Canadian buyers report no separate customs or duty bill on delivery, but confirm the total on the checkout page. The DIY Edition, which arrives without RAM, an SSD or an operating system, is the cheaper way in if you have your own parts.",
     overview:
       "Framework builds modular, repairable laptops with swappable ports and user-upgradeable RAM, storage and mainboards. In Canada, Framework sells direct online with prices in CAD; you will not find it at Best Buy, Costco or Staples. We tested the Framework Laptop 13 (2025) with an AMD Ryzen AI 7 350.",
     strengths: ["Highly repairable, with a public parts store", "User-upgradeable RAM, SSD and mainboard", "Swappable expansion-card ports", "Long-term value: upgrade instead of replace"],

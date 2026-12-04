@@ -1,0 +1,28 @@
+# Changed in the Dec 4, 2026 CTR + position PR. After merge and deploy:
+#   npm run indexnow -- --urls-file docs/indexnow-ctr-2026-12-04.txt
+# Lines starting with # are ignored. No URL was added, removed or redirected.
+https://bestlaptop.ca/laptop/reviews/dell
+https://bestlaptop.ca/laptop/reviews/microsoft
+https://bestlaptop.ca/laptop/reviews/msi
+https://bestlaptop.ca/laptop/reviews/samsung
+https://bestlaptop.ca/laptop/reviews/apple
+https://bestlaptop.ca/laptop/reviews/framework
+https://bestlaptop.ca/laptop/reviews/hp/omen-transcend-14-2026
+https://bestlaptop.ca/laptop/reviews/lg/gram-pro-16-2025
+https://bestlaptop.ca/laptop/reviews/apple/macbook-pro-14-m4-pro
+https://bestlaptop.ca/laptop/reviews/apple/macbook-pro-14-m4-pro/test-results
+https://bestlaptop.ca/laptop/reviews/acer/swift-go-14-2025
+https://bestlaptop.ca/laptop/reviews/framework/laptop-13-2025
+https://bestlaptop.ca/laptop/reviews/samsung/galaxy-book5-pro-14-2025
+https://bestlaptop.ca/laptop/reviews/lenovo/yoga-9i-2-in-1-2026
+https://bestlaptop.ca/laptop/reviews/dell/xps-14-2026
+https://bestlaptop.ca/laptop/reviews/hp/spectre-x360-14-2025
+https://bestlaptop.ca/laptop/learn/best-time-to-buy-a-laptop-in-canada
+https://bestlaptop.ca/laptop/reviews/best/under-1000
+https://bestlaptop.ca/laptop/reviews/best/video-editing
+https://bestlaptop.ca/laptop/reviews/best/touchscreen
+https://bestlaptop.ca/laptop/reviews/best/2-in-1
+https://bestlaptop.ca/laptop/reviews/best/architecture
+https://bestlaptop.ca/fr/ordinateur-portable-tactile
+https://bestlaptop.ca/fr/ordinateur-portable-pas-cher
+https://bestlaptop.ca/laptop/popular-searches

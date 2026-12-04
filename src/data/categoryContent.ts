@@ -12,7 +12,10 @@ import { laptops } from "./laptops";
 //
 // Section and FAQ copy only cites numbers that exist in src/data/laptops.ts.
 
-type Content = Partial<Pick<BestCategory, "seoTitle" | "sort" | "metric" | "sections" | "faq" | "related" | "quickAnswer" | "rankedBy">>;
+type Content = Partial<Pick<BestCategory, "seoTitle" | "sort" | "metric" | "sections" | "faq" | "related" | "quickAnswer" | "rankedBy" | "updated">>;
+
+// Lists reworked on this date (GSC Nov 27–Dec 3, 2026: already clicking, positions 11–28).
+const DEC_2026 = "2026-12-04";
 
 const byOverall = (a: Laptop, b: Laptop) => b.overall - a.overall;
 const fpsPerDollar = (l: Laptop) => l.test.gamingFps1080pHigh / l.currentPrice;
@@ -244,6 +247,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   "video-editing": {
+    updated: DEC_2026,
     seoTitle: "Best Laptops for Video Editing (2026): Ranked by 4K Export Time",
     metric: metrics.exportTime,
     sort: (a, b) => a.test.videoExportMinutes - b.test.videoExportMinutes,
@@ -535,6 +539,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   touchscreen: {
+    updated: DEC_2026,
     seoTitle: "Best Touchscreen Laptops in Canada (2026), Tested",
     metric: metrics.screen,
     related: ["2-in-1", "photo-editing", "home-use", "student", "business"],
@@ -661,6 +666,7 @@ export const categoryContent: Record<string, Content> = {
     ],
   },
   "under-1000": {
+    updated: DEC_2026,
     seoTitle: "Best Laptops Under $1,000 in Canada (2026): Tested Picks from $449 CAD",
     metric: metrics.value,
     rankedBy: "overall test score: the best laptop you can buy for $1,000 or less",
@@ -759,6 +765,7 @@ export const categoryContent: Record<string, Content> = {
     ],
   },
   "2-in-1": {
+    updated: DEC_2026,
     seoTitle: "Best 2-in-1 Laptops in Canada (2026): Yoga 9i vs Spectre x360, Tested",
     metric: metrics.screen,
     related: ["touchscreen", "photo-editing", "graphic-design", "teachers", "business", "student"],
@@ -1099,6 +1106,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   architecture: {
+    updated: DEC_2026,
     seoTitle: "Best Laptops for Architecture, AutoCAD & SolidWorks in Canada (2026)",
     metric: metrics.cinebench,
     sort: (a, b) => b.useCases.workstation - a.useCases.workstation || b.test.cinebenchMulti - a.test.cinebenchMulti,

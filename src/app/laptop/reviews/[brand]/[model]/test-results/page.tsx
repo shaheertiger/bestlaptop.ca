@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getReviewBoost } from "@/data/reviewBoosts";
+import { boostTitle } from "@/lib/reviewBoost";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -18,10 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   if (!l) return {};
   // Answer in the title: the measurements people search for ("{model} battery life", "{model} nits").
   const t = l.test;
-  const title = `${l.brand} ${l.model} Test Results: ${t.batteryWebHours} h Battery, ${t.brightnessNits} Nits, ${t.gamingFps1080pHigh} FPS`;
+  // Reviews in striking distance get the verdict + CAD price title (see src/data/reviewBoosts.ts).
+  const boost = getReviewBoost(l.id);
+  const title = boost?.testResultsTitle
+    ? boostTitle(l, boost, "test-results")
+    : `${l.brand} ${l.model} Test Results: ${t.batteryWebHours} h Battery, ${t.brightnessNits} Nits, ${t.gamingFps1080pHigh} FPS`;
   const description = `Measured on Test Bench ${l.testBench}: ${t.batteryWebHours} h web battery, ${t.batteryVideoHours} h video, ${t.brightnessNits} nits, ${t.colorGamutDCIP3}% DCI-P3, Geekbench ${t.geekbenchMulti.toLocaleString()} multi-core, ${t.loadNoiseDb} dB under load, 4K export in ${t.videoExportMinutes} min.`;
   return {
-    title,
+    title: boost?.testResultsTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: `${laptopHref(l)}/test-results` },
     openGraph: { type: "article", title, description, url: `${laptopHref(l)}/test-results` },

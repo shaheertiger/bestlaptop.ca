@@ -157,6 +157,9 @@ export interface BestCategory {
   group: "use-case" | "price" | "type" | "brand" | "size";
   /** Optional hand-written <title>; otherwise generated from live data. */
   seoTitle?: string;
+  /** Date this list's copy was last edited (ISO). Overrides CONTENT_UPDATED for the visible
+   *  "Updated" stamp, dateModified and sitemap lastmod; such lists also show the comparison table first. */
+  updated?: string;
   /** How picks are ranked. Defaults to overall score. */
   sort?: (a: Laptop, b: Laptop) => number;
   /** The one test metric that matters most for this list, shown in the spec table and quick answer. */
@@ -197,6 +200,10 @@ export interface Brand {
   faq: { q: string; a: string }[];
   /** Optional hand-written <title>. */
   seoTitle?: string;
+  /** Optional first sentence(s) under the H1; "{price:<laptop id>}" and "{checked}" are filled in from data. */
+  lede?: string;
+  /** Date this hub's copy was last edited (ISO), for sitemap lastmod. */
+  updated?: string;
   /** Optional question-phrased H2 sections. */
   sections?: { heading: string; body: string[] }[];
 }

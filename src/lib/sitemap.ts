@@ -1,4 +1,5 @@
 import { SITE, CONTENT_UPDATED } from "@/lib/site";
+import { reviewBoosts, REVIEW_BOOSTS_UPDATED } from "@/data/reviewBoosts";
 import { frenchLists } from "@/data/fr";
 import { laptops, laptopHref } from "@/data/laptops";
 import { bestCategories } from "@/data/categories";
@@ -45,11 +46,11 @@ export function sitemapFamily(family: SitemapFamily): SitemapEntry[] {
         .concat(testMethods.map((t) => u(`/laptop/tests/${t.slug}`, 0.5)))
         .concat(dealCategories.map((d) => u(`/laptop/deals/${d.slug}`, 0.6)));
     case "best-lists":
-      return bestCategories.map((c) => u(`/laptop/reviews/best/${c.slug}`, 0.9));
+      return bestCategories.map((c) => u(`/laptop/reviews/best/${c.slug}`, 0.9, c.updated ?? CONTENT_UPDATED));
     case "reviews":
-      return laptops.map((l) => u(laptopHref(l), 0.8, l.testedDate));
+      return laptops.map((l) => u(laptopHref(l), 0.8, reviewBoosts[l.id] ? latest(l.testedDate, REVIEW_BOOSTS_UPDATED) : l.testedDate));
     case "test-results":
-      return laptops.map((l) => u(`${laptopHref(l)}/test-results`, 0.5, l.testedDate));
+      return laptops.map((l) => u(`${laptopHref(l)}/test-results`, 0.5, reviewBoosts[l.id]?.testResultsTitle ? latest(l.testedDate, REVIEW_BOOSTS_UPDATED) : l.testedDate));
     case "comparisons":
       return comparisons.map((c) => {
         const a = laptops.find((l) => l.id === c.a)!;
@@ -57,7 +58,7 @@ export function sitemapFamily(family: SitemapFamily): SitemapEntry[] {
         return u(`/laptop/compare/${c.slug}`, 0.7, latest(a.testedDate, b.testedDate));
       });
     case "brands":
-      return brands.map((b) => u(`/laptop/reviews/${b.slug}`, 0.7));
+      return brands.map((b) => u(`/laptop/reviews/${b.slug}`, 0.7, b.updated ?? CONTENT_UPDATED));
     case "guides":
       return guides.map((g) => u(`/laptop/learn/${g.slug}`, 0.7, g.updated));
     case "french":
