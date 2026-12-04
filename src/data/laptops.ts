@@ -2,7 +2,8 @@ import type { Laptop } from "@/lib/types";
 import { weightedOverall } from "@/lib/scoring";
 
 // Sample laptop database. Every record carries the full testing-first schema.
-// Prices are illustrative CAD figures for demonstration. Scores reflect a
+// `retailers` prices were recorded at testing time (June 2026) and are NOT current;
+// `priceCheck` holds a price verified on a retailer site (see src/lib/price.ts). Scores reflect a
 // consistent 10-point Test Bench framework (see /laptop/learn/how-we-test).
 
 type LaptopSeed = Omit<Laptop, "overall">;
@@ -1422,8 +1423,10 @@ const seeds: LaptopSeed[] = [
     os: "macOS",
     msrp: 1499,
     currentPrice: 1499,
+    // Verified on apple.com/ca on Dec 4, 2026: 13-inch M5 base (16GB / 512GB) "From $1799".
+    priceCheck: { price: 1799, retailer: "Apple Canada", url: "https://www.apple.com/ca/shop/buy-mac/macbook-air", date: "2026-12-04", note: "Base 13-inch M5, 16GB unified memory, 512GB SSD (our tested config)" },
     retailers: [
-      { name: "Apple Canada", price: 1499, url: "#", inStock: true, condition: "New" },
+      { name: "Apple Canada", price: 1799, url: "https://www.apple.com/ca/shop/buy-mac/macbook-air", inStock: true, condition: "New" },
       { name: "Best Buy Canada", price: 1499, url: "#", inStock: true, condition: "New" },
       { name: "Amazon Canada", price: 1479, url: "#", inStock: true, condition: "New" },
     ],

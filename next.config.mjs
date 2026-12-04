@@ -16,6 +16,8 @@ const nextConfig = {
       { source: "/laptop/learn/macbook-vs-windows-laptop", destination: "/laptop/learn/mac-vs-windows-laptop", permanent: true },
       // Thin stub replaced by the full gaming laptop guide.
       { source: "/laptop/learn/gaming-laptop-buying-guide", destination: "/laptop/learn/how-to-choose-a-gaming-laptop", permanent: true },
+      // Dec 2026: the Dell hub is now "Best Dell Laptops in Canada"; the duplicate best list competed with it.
+      { source: "/laptop/reviews/best/dell", destination: "/laptop/reviews/dell", permanent: true },
     ];
   },
 };

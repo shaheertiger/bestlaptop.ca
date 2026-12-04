@@ -14,15 +14,15 @@ export const brands: Brand[] = [
     faq: [
       { q: "Are MacBooks worth it in Canada?", a: "For creators and people who value battery life, yes. Budget buyers and gamers are better served by Windows laptops." },
       { q: "Can you upgrade a MacBook's RAM?", a: "No. RAM and storage are fixed at purchase, so buy more than you think you need." },
-      { q: "What is the cheapest MacBook in Canada?", a: "The MacBook Air 13 (M4). It was $1,399 CAD at Apple Canada and $1,349 at Best Buy Canada in our last price check. Students can save more with Apple's education pricing." },
-      { q: "Should I buy the MacBook Air M4 or M5?", a: "The M4 if you want the best value: it costs about $100 less and lasted longer in our battery test (18 hours versus 16.8). The M5 is faster and scored slightly higher overall (8.6 versus 8.5)." },
+      { q: "What is the cheapest MacBook in Canada?", a: "The MacBook Air 13 (M4). When we tested it (June 2026) it was $1,399 CAD at Apple Canada and $1,349 at Best Buy Canada; Apple Canada now sells the M5 model instead, from $1,799 CAD (checked December 4, 2026). Students can save more with Apple's education pricing." },
+      { q: "Should I buy the MacBook Air M4 or M5?", a: "The M4 if you can still find it: it cost about $100 less when we tested both (June 2026) and lasted longer in our battery test (18 hours versus 16.8). The M5 is faster and scored slightly higher overall (8.6 versus 8.5)." },
     ],
     seoTitle: "Apple MacBook Prices in Canada (2026): Every MacBook Tested & Which to Buy",
     sections: [
       {
         heading: "How much is a MacBook in Canada?",
         body: [
-          "These are the lowest prices we found at Canadian retailers on the MacBooks we tested: [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) from $1,349 CAD (Best Buy Canada; $1,399 at Apple), [MacBook Air 13 (M5)](/laptop/reviews/apple/macbook-air-13-m5) from $1,479 (Amazon.ca; $1,499 at Apple), [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4) from $1,649 (Best Buy; $1,699 at Apple), and [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) from $2,749 (Best Buy; $2,799 at Apple).",
+          "Checked December 4, 2026: the [MacBook Air 13 (M5)](/laptop/reviews/apple/macbook-air-13-m5) in the configuration we tested (16 GB, 512 GB) is $1,799 CAD at Apple Canada. These are the lowest prices we recorded at Canadian retailers at time of testing (June 2026), not re-checked since: [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) from $1,349 CAD (Best Buy Canada; $1,399 at Apple), [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4) from $1,649 (Best Buy; $1,699 at Apple), and [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) from $2,749 (Best Buy; $2,799 at Apple). Apple Canada no longer sells the M4 models, so check retailers for remaining stock.",
           "Every model we tested has 16 GB of RAM or more. Upgrading storage at purchase is expensive, so decide how much you need before you order; see [how much RAM you need](/laptop/learn/how-much-ram-do-you-need).",
         ],
       },
@@ -77,7 +77,7 @@ export const brands: Brand[] = [
         heading: "What is the best Dell laptop in Canada?",
         body: [
           "The [Dell XPS 14 (2026)](/laptop/reviews/dell/xps-14-2026) is the best Dell laptop we have tested at 8.4/10. It pairs an Intel Core Ultra 7 358H with 32 GB of RAM, a 14.5-inch touchscreen that scored 9.3/10 for display, and 15.5 hours of battery life in our web test. It costs $2,299 CAD at Dell Canada.",
-          "If you want the same premium build for less, the [Dell XPS 13 9350](/laptop/reviews/dell/xps-13-9350) is $1,499 CAD, weighs 1.19 kg and lasted 15.2 hours. Creators who need a GPU should look at the [XPS 16 9640](/laptop/reviews/dell/xps-16-9640) ($3,199) with an RTX 4070.",
+          "If you want the same premium build for less, the [Dell XPS 13 9350](/laptop/reviews/dell/xps-13-9350) was $1,499 CAD when we tested it (June 2026), weighs 1.19 kg and lasted 15.2 hours. Creators who need a GPU should look at the [XPS 16 9640](/laptop/reviews/dell/xps-16-9640) ($3,199 at time of testing) with an RTX 4070.",
         ],
       },
       {
@@ -91,7 +91,7 @@ export const brands: Brand[] = [
         heading: "Is a Dell laptop with a Core i5 good enough?",
         body: [
           "For school, office work and browsing, yes. A current Intel Core Ultra 5 (the successor to Core i5) is fast enough for everyday work, and the gap to a Core Ultra 7 is small outside of long exports and code builds. What matters more on a budget Dell is 16 GB of RAM, an SSD and a screen brighter than 300 nits. Our [Core i5 vs i7 guide](/laptop/learn/core-i5-vs-i7-laptop) shows the measured difference.",
-          "Dell's budget Inspiron line is where you will find most Core i5 and Core Ultra 5 configurations. The highest-ranked Core Ultra 5 laptop in our current rankings is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025) at $949, which scored 8.1/10; see the [best laptops under $1,000](/laptop/reviews/best/under-1000).",
+          "Dell's budget Inspiron line is where you will find most Core i5 and Core Ultra 5 configurations. The highest-ranked Core Ultra 5 laptop in our current rankings is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025), $949 when we tested it (June 2026), which scored 8.1/10; see the [best laptops under $1,000](/laptop/reviews/best/under-1000).",
         ],
       },
       {
@@ -103,7 +103,7 @@ export const brands: Brand[] = [
       {
         heading: "Where is the cheapest place to buy a Dell laptop in Canada?",
         body: [
-          "Dell Canada's own store was the cheapest or tied for cheapest on every XPS model we priced: the XPS 13 was $1,499 at Dell versus $1,549 at Best Buy, and the XPS 14 was $2,299 versus $2,349. Dell runs its biggest sales around Black Friday and Boxing Week; see [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada).",
+          "When we priced them at time of testing (June 2026), Dell Canada's own store was the cheapest or tied for cheapest on every XPS model: the XPS 13 was $1,499 at Dell versus $1,549 at Best Buy, and the XPS 14 was $2,299 versus $2,349. Dell runs its biggest sales around Black Friday and Boxing Week; see [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada).",
         ],
       },
       {
@@ -115,8 +115,8 @@ export const brands: Brand[] = [
     ],
     faq: [
       { q: "Is the Dell XPS good for travel?", a: "Yes. The XPS 13 9350 weighs 1.19 kg and lasted 15.2 hours in our battery test, though it has only two ports." },
-      { q: "What is the best Dell laptop for students?", a: "The Dell XPS 13 9350 ($1,499 CAD) for its weight and battery life. On a tighter budget, a non-Dell pick like the $949 Acer Swift Go 14 scores higher per dollar in our tests." },
-      { q: "Are Dell laptops cheaper at Costco or Best Buy in Canada?", a: "Not usually. In our price checks Dell Canada's own store matched or beat Best Buy on every XPS model; Costco listed the XPS 13 for $1,479 but it was out of stock." },
+      { q: "What is the best Dell laptop for students?", a: "The Dell XPS 13 9350 ($1,499 CAD at time of testing, June 2026) for its weight and battery life. On a tighter budget, a non-Dell pick like the Acer Swift Go 14 ($949 at time of testing) scored higher on value in our tests." },
+      { q: "Are Dell laptops cheaper at Costco or Best Buy in Canada?", a: "Not usually. In our price checks at time of testing (June 2026), Dell Canada's own store matched or beat Best Buy on every XPS model; Costco listed the XPS 13 for $1,479 but it was out of stock." },
     ],
   },
   {
@@ -173,7 +173,7 @@ export const brands: Brand[] = [
       {
         heading: "How much is a Surface Laptop in Canada?",
         body: [
-          "The [Surface Laptop 7 (13.8-inch)](/laptop/reviews/microsoft/surface-laptop-7-13) we tested, with a Snapdragon X Plus, 16 GB of RAM and a 512 GB SSD, was $1,499 CAD at Microsoft Canada, $1,479 at Amazon.ca and $1,449 at Best Buy Canada. Higher configurations with a Snapdragon X Elite or more storage cost more, and Microsoft's biggest discounts land around Black Friday and Boxing Week.",
+          "The [Surface Laptop 7 (13.8-inch)](/laptop/reviews/microsoft/surface-laptop-7-13) we tested, with a Snapdragon X Plus, 16 GB of RAM and a 512 GB SSD, was $1,499 CAD at Microsoft Canada and $1,449 at Best Buy Canada when we tested it (June 2026); we have not re-checked these prices since. Higher configurations with a Snapdragon X Elite or more storage cost more, and Microsoft's biggest discounts land around Black Friday and Boxing Week.",
         ],
       },
       {
@@ -191,7 +191,7 @@ export const brands: Brand[] = [
       {
         heading: "Surface Laptop vs MacBook Air vs Dell XPS 13",
         body: [
-          "The [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) costs less at $1,399 CAD, lasted 18 hours versus 16 and scored 8.5/10, but has no touchscreen. The [Dell XPS 13 9350](/laptop/reviews/dell/xps-13-9350) is the same price and lighter at 1.19 kg, with only two ports. Compare them side by side: [Surface Laptop 7 vs XPS 13](/laptop/compare/xps-13-9350-vs-surface-laptop-7-13) and [Surface Laptop 7 vs ThinkPad X1 Carbon](/laptop/compare/thinkpad-x1-carbon-gen-12-vs-surface-laptop-7-13).",
+          "The [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) cost less at time of testing ($1,399 CAD, June 2026), lasted 18 hours versus 16 and scored 8.5/10, but has no touchscreen. The [Dell XPS 13 9350](/laptop/reviews/dell/xps-13-9350) was the same price and is lighter at 1.19 kg, with only two ports. Compare them side by side: [Surface Laptop 7 vs XPS 13](/laptop/compare/xps-13-9350-vs-surface-laptop-7-13) and [Surface Laptop 7 vs ThinkPad X1 Carbon](/laptop/compare/thinkpad-x1-carbon-gen-12-vs-surface-laptop-7-13).",
         ],
       },
     ],
@@ -199,7 +199,7 @@ export const brands: Brand[] = [
       { q: "Is the Surface Laptop good for students?", a: "Yes. The Surface Laptop 7 lasted 16 hours in our battery test, weighs 1.34 kg and has a tall 3:2 touchscreen that suits reading and note-taking." },
       { q: "Does the Surface Laptop 7 have a touchscreen?", a: "Yes. Every Surface Laptop 7 has a 3:2 touchscreen. It supports the Surface Pen, but it does not fold into a tablet." },
       { q: "Can the Surface Laptop run all Windows apps?", a: "Most of them. It runs Windows 11 on an Arm-based Snapdragon chip, so native and emulated apps work, but some older programs, anti-cheat games and specialised drivers may not." },
-      { q: "Where is the Surface Laptop cheapest in Canada?", a: "In our last price check Best Buy Canada had the 13.8-inch Surface Laptop 7 at $1,449 CAD, versus $1,479 at Amazon.ca and $1,499 at Microsoft Canada." },
+      { q: "Where is the Surface Laptop cheapest in Canada?", a: "When we tested it (June 2026), Best Buy Canada had the 13.8-inch Surface Laptop 7 at $1,449 CAD, versus $1,499 at Microsoft Canada. We have not re-checked these prices since, so compare both before you buy." },
     ],
   },
   {
@@ -222,14 +222,14 @@ export const brands: Brand[] = [
       {
         heading: "Where can you buy MSI laptops in Canada?",
         body: [
-          "MSI sells through retailers rather than its own Canadian store. In our last price check the Stealth 16 AI was $2,999 CAD at Canada Computers and $3,099 at Best Buy Canada; Amazon.ca listed it at $3,149 but it was out of stock. Prices on MSI gaming laptops move a lot during Black Friday and Boxing Week; see [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada).",
+          "MSI sells through retailers rather than its own Canadian store. When we tested it (June 2026) the Stealth 16 AI was $2,999 CAD at Canada Computers and $3,099 at Best Buy Canada; we have not re-checked these prices since. Prices on MSI gaming laptops move a lot during Black Friday and Boxing Week; see [Boxing Day laptop deals in Canada](/laptop/learn/boxing-day-laptop-deals-canada).",
         ],
       },
       {
         heading: "What is the cheapest MSI laptop?",
         body: [
           "MSI's entry-level gaming lines (Thin, Cyborg and Katana) and its Modern office line are its cheapest models. Budget gaming laptops in this class often save money with dim, narrow-gamut screens and single-channel RAM, so check both before you buy.",
-          "The cheapest gaming laptop we recommend is the [ASUS TUF Gaming A15 (2025)](/laptop/reviews/asus/tuf-gaming-a15-2025) at $1,299 CAD, which averaged 104 fps with an RTX 4060. See the [best budget gaming laptops](/laptop/reviews/best/budget-gaming) and [how to choose a gaming laptop](/laptop/learn/how-to-choose-a-gaming-laptop).",
+          "The cheapest gaming laptop we recommend is the [ASUS TUF Gaming A15 (2025)](/laptop/reviews/asus/tuf-gaming-a15-2025), $1,299 CAD when we tested it (June 2026), which averaged 104 fps with an RTX 4060. See the [best budget gaming laptops](/laptop/reviews/best/budget-gaming) and [how to choose a gaming laptop](/laptop/learn/how-to-choose-a-gaming-laptop).",
         ],
       },
       {
@@ -242,7 +242,7 @@ export const brands: Brand[] = [
     faq: [
       { q: "Are MSI laptops good for editing?", a: "Yes. The Stealth 16 AI exported our test video in 3.0 minutes and its screen covers 100% of DCI-P3, so it suits video and photo work as well as gaming." },
       { q: "Are MSI laptops reliable?", a: "MSI's gaming laptops are built for performance first. Expect heavier bodies and shorter battery life than ultraportables; register the laptop for warranty, since support runs through MSI rather than the retailer after the return window." },
-      { q: "Where is the best place to buy an MSI laptop in Canada?", a: "Canada Computers had the lowest price on the Stealth 16 AI in our check ($2,999 CAD), ahead of Best Buy Canada ($3,099). Amazon.ca also lists MSI laptops but stock varies." },
+      { q: "Where is the best place to buy an MSI laptop in Canada?", a: "When we tested it (June 2026), Canada Computers had the lowest price on the Stealth 16 AI ($2,999 CAD), ahead of Best Buy Canada ($3,099); check both for today's price. Amazon.ca also lists MSI laptops but stock varies." },
     ],
   },
   {
@@ -265,19 +265,19 @@ export const brands: Brand[] = [
       {
         heading: "How much is the Galaxy Book5 Pro in Canada?",
         body: [
-          "In our last price check it was $1,649 CAD at Best Buy Canada, $1,699 at Samsung Canada and $1,729 at Amazon.ca. Samsung often bundles earbuds or a discount for Galaxy phone owners, and its largest laptop sales fall around Black Friday and Boxing Week.",
+          "When we tested it (June 2026) it was $1,649 CAD at Best Buy Canada and $1,699 at Samsung Canada; Samsung Canada now sells the Galaxy Book6 line, so check retailers for remaining Book5 Pro stock. Samsung often bundles earbuds or a discount for Galaxy phone owners, and its largest laptop sales fall around Black Friday and Boxing Week.",
         ],
       },
       {
         heading: "Is a Samsung laptop worth it?",
         body: [
-          "Yes, if you want the best screen in a light 14-inch laptop or already use a Galaxy phone: Quick Share, phone notifications and camera sharing work best inside Samsung's ecosystem. If you do not need those, the [ASUS Zenbook 14 OLED (2025)](/laptop/reviews/asus/zenbook-14-oled-2025) uses the same Core Ultra 7 258V, lasted 15.6 hours and costs $1,499. Compare: [Zenbook 14 OLED vs Galaxy Book5 Pro](/laptop/compare/zenbook-14-oled-2025-vs-galaxy-book5-pro-14-2025).",
+          "Yes, if you want the best screen in a light 14-inch laptop or already use a Galaxy phone: Quick Share, phone notifications and camera sharing work best inside Samsung's ecosystem. If you do not need those, the [ASUS Zenbook 14 OLED (2025)](/laptop/reviews/asus/zenbook-14-oled-2025) uses the same Core Ultra 7 258V, lasted 15.6 hours and cost $1,499 when we tested it (June 2026). Compare: [Zenbook 14 OLED vs Galaxy Book5 Pro](/laptop/compare/zenbook-14-oled-2025-vs-galaxy-book5-pro-14-2025).",
         ],
       },
       {
         heading: "Galaxy Book5 Pro vs MacBook Air",
         body: [
-          "The [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) costs less at $1,399 CAD and lasted longer at 18 hours. The Galaxy Book5 Pro wins on screen (AMOLED, 100% DCI-P3 versus 95%) and runs Windows. See [MacBook Air 15 vs Galaxy Book5 Pro](/laptop/compare/macbook-air-15-m4-vs-galaxy-book5-pro-14-2025) and our [Mac vs Windows guide](/laptop/learn/mac-vs-windows-laptop).",
+          "The [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) cost less at time of testing ($1,399 CAD, June 2026) and lasted longer at 18 hours. The Galaxy Book5 Pro wins on screen (AMOLED, 100% DCI-P3 versus 95%) and runs Windows. See [MacBook Air 15 vs Galaxy Book5 Pro](/laptop/compare/macbook-air-15-m4-vs-galaxy-book5-pro-14-2025) and our [Mac vs Windows guide](/laptop/learn/mac-vs-windows-laptop).",
         ],
       },
     ],
@@ -296,10 +296,10 @@ export const brands: Brand[] = [
     name: "Framework",
     seoTitle: "Framework Laptop Canada (2026): CAD Prices, Shipping & Tested Review",
     // Answers the top clicking query ("framework laptop canada", #7) in the first sentence.
-    // Free shipping: Framework knowledge base. Duties: reported by Canadian buyers on
-    // Framework's community forum, not a published policy, hence the hedge.
+    // Only what Framework's own pages state: CAD store, free FedEx shipping on laptop orders
+    // (Framework knowledge base), and the DIY Edition. No duties claim (no Framework source).
     lede:
-      "Yes, you can buy a Framework laptop in Canada: Framework sells the Laptop 12, 13 and 16 direct from its own online store with prices in CAD (the Laptop 13 we tested cost {price:framework-laptop-13-2025} CAD, checked {checked}), ships laptop orders free by FedEx, and adds GST/HST/PST at checkout. Canadian buyers report no separate customs or duty bill on delivery, but confirm the total on the checkout page. The DIY Edition, which arrives without RAM, an SSD or an operating system, is the cheaper way in if you have your own parts.",
+      "Yes, you can buy a Framework laptop in Canada: Framework sells the Laptop 12, 13 and 16 direct from its own online store with prices in CAD and ships laptop orders free by FedEx. The Laptop 13 we tested cost {price:framework-laptop-13-2025}. The DIY Edition, which arrives without RAM, an SSD or an operating system, is the cheaper way in if you have your own parts.",
     overview:
       "Framework builds modular, repairable laptops with swappable ports and user-upgradeable RAM, storage and mainboards. In Canada, Framework sells direct online with prices in CAD; you will not find it at Best Buy, Costco or Staples. We tested the Framework Laptop 13 (2025) with an AMD Ryzen AI 7 350.",
     strengths: ["Highly repairable, with a public parts store", "User-upgradeable RAM, SSD and mainboard", "Swappable expansion-card ports", "Long-term value: upgrade instead of replace"],
@@ -316,7 +316,7 @@ export const brands: Brand[] = [
       {
         heading: "How much is a Framework Laptop 13 in Canada?",
         body: [
-          "The configuration we tested (Ryzen AI 7 350, 16 GB RAM, 512 GB SSD, Windows 11) cost $1,799 CAD. The DIY Edition is cheaper because you can supply your own RAM, SSD and operating system, which also makes it popular with Linux users.",
+          "The configuration we tested (Ryzen AI 7 350, 16 GB RAM, 512 GB SSD, Windows 11) cost $1,799 CAD when we tested it (June 2026); check Framework's Canadian store for today's price. The DIY Edition is cheaper because you can supply your own RAM, SSD and operating system, which also makes it popular with Linux users.",
         ],
       },
       {

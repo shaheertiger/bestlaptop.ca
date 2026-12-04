@@ -12,7 +12,9 @@ import { laptops, laptopHref } from "@/data/laptops";
 import { getBestCategory } from "@/data/categories";
 import { formatCAD, lowestPrice } from "@/lib/scoring";
 import { laptopRankings, brandStats } from "@/lib/insights";
-import { CONTENT_UPDATED, SITE, PRICES_CHECKED, longDate } from "@/lib/site";
+import { CONTENT_UPDATED, SITE, longDate, monthYearOf, PRICES_RECORDED } from "@/lib/site";
+import { displayPrice, priceCell, priceInline, priceText, titlePriceFrom, PRICE_TABLE_NOTE } from "@/lib/price";
+import { keySpecs } from "@/lib/reviewBoost";
 import type { Laptop } from "@/lib/types";
 import { guides } from "@/data/guides";
 import { comparisons, comparisonLaptops } from "@/data/comparisons";
@@ -20,9 +22,22 @@ import { ProductImage } from "@/components/ProductImage";
 import { AmazonButton } from "@/components/AmazonButton";
 import { hasAmazonListing, laptopAmazonLink } from "@/lib/affiliate";
 
-// Brand hubs re-aimed at "best {brand} laptop canada" (GSC Nov 27–Dec 3, 2026: these
-// five drew 3,970 impressions at positions 20–31 for the bare brand word, with 1 click).
-const BEST_HUBS = new Set(["dell", "microsoft", "msi", "samsung", "apple"]);
+// Hub formats (GSC Nov 27–Dec 3, 2026: these five drew 3,970 impressions at positions
+// 20–31, with 1 click).
+// - "best": brands with 2+ tested models, aimed at "best {brand} laptop canada".
+// - "single": one tested model, so no "best" claim; buyer-intent title matching the
+//   real queries ("surface laptop price", "msi laptop canada", "samsung laptop canada").
+type HubConfig =
+  | { mode: "best"; pick?: string; alt?: string; altWhy?: string }
+  | { mode: "single"; title: string };
+const HUBS: Record<string, HubConfig> = {
+  dell: { mode: "best" },
+  // Most buyers don't need a Pro: the pick is about who it is for, not the top score.
+  apple: { mode: "best", pick: "apple-macbook-air-13-m4", alt: "apple-macbook-pro-14-m4-pro", altWhy: "for video editing or heavy work" },
+  microsoft: { mode: "single", title: "Microsoft Surface Laptop in Canada (2026): Price & Our Review" },
+  msi: { mode: "single", title: "MSI Laptops in Canada (2026): Stealth 16 Review & Price" },
+  samsung: { mode: "single", title: "Samsung Laptops in Canada (2026): Galaxy Book5 Pro Review & Price" },
+};
 
 type Pick = { need: string; laptop: Laptop };
 
@@ -34,7 +49,7 @@ function picksByNeed(models: Laptop[]): Pick[] {
   if (models.length === 1) return [{ need: "Only model we have tested", laptop: top }];
   const rows: Pick[] = [
     { need: `Best overall (${top.overall.toFixed(1)}/10)`, laptop: top },
-    { need: "Lowest price", laptop: by((l) => lowestPrice(l), false) },
+    { need: "Lowest price", laptop: by((l) => displayPrice(l), false) },
     { need: `Longest battery (${by((l) => l.test.batteryWebHours).test.batteryWebHours} h)`, laptop: by((l) => l.test.batteryWebHours) },
     { need: `Lightest (${by((l) => l.weightKg, false).weightKg} kg)`, laptop: by((l) => l.weightKg, false) },
     { need: "Fastest (Geekbench multi-core)", laptop: by((l) => l.test.geekbenchMulti) },
@@ -51,7 +66,7 @@ function picksByNeed(models: Laptop[]): Pick[] {
 function altClause(models: Laptop[], top: Laptop): { laptop: Laptop; why: string } | null {
   const by = (sel: (l: Laptop) => number, high = true) => models.slice().sort((x, y) => (high ? sel(y) - sel(x) : sel(x) - sel(y)))[0];
   const options: { laptop: Laptop; why: string }[] = [
-    { laptop: by((l) => lowestPrice(l), false), why: "if you want to spend less" },
+    { laptop: by((l) => displayPrice(l), false), why: "if you want to spend less" },
     { laptop: by((l) => l.test.batteryWebHours), why: "if battery life comes first" },
     { laptop: by((l) => l.weightKg, false), why: "if you carry it all day" },
     { laptop: by((l) => l.test.geekbenchMulti), why: "if you need the most speed" },
@@ -65,23 +80,37 @@ function fillLede(text: string): string {
     .replace(/\{price:([a-z0-9-]+)\}/g, (_, id: string) => {
       const l = laptops.find((x) => x.id === id);
       if (!l) throw new Error(`Unknown laptop id in brand lede: ${id}`);
-      return formatCAD(lowestPrice(l));
-    })
-    .replace(/\{checked\}/g, longDate(PRICES_CHECKED));
+      return priceText(l);
+    });
 }
 
 function bestHubTitle(name: string, models: Laptop[]): string {
-  const lowest = Math.min(...models.map(lowestPrice));
-  return `Best ${name} Laptops in Canada (2026): ${models.length} Tested, From ${formatCAD(lowest)}`;
+  // "From $X" only when every model's price was checked this week (src/lib/price.ts).
+  const from = titlePriceFrom(models);
+  return `Best ${name} Laptops in Canada (2026): ${models.length} Tested${from ? `, From ${from}` : ""}`;
 }
 
-function bestHubLede(name: string, models: Laptop[]): string {
+function bestHubLede(name: string, models: Laptop[], cfg: HubConfig): string {
+  const find = (id?: string) => (id ? models.find((m) => m.id === id) : undefined);
+  if (cfg.mode === "best" && cfg.pick) {
+    const pick = find(cfg.pick)!;
+    const alt = find(cfg.alt);
+    return (
+      `For most Canadians the best ${name} laptop is the ${pick.model} (${priceInline(pick)})` +
+      (alt ? `; get the ${alt.model} (${priceInline(alt)}) ${cfg.altWhy}.` : ".")
+    );
+  }
   const top = models.slice().sort((a, c) => c.overall - a.overall)[0];
   const alt = altClause(models, top);
   return (
-    `The best ${name} laptop for most Canadians is the ${top.model} (${formatCAD(lowestPrice(top))} CAD)` +
-    (alt ? `; the ${alt.laptop.model} (${formatCAD(lowestPrice(alt.laptop))}) ${alt.why}.` : `; it is the only ${name} laptop we have tested so far.`)
+    `The best ${name} laptop for most Canadians is the ${top.model} (${priceInline(top)})` +
+    (alt ? `; the ${alt.laptop.model} (${priceInline(alt.laptop)}) ${alt.why}.` : ".")
   );
+}
+
+/** Single-model hub: the verdict on the one model we tested, then score and price. */
+function singleHubLede(l: Laptop): string {
+  return `${l.verdict.split(/(?<=\.)\s/)[0]} We tested the ${l.brand} ${l.model} and scored it ${l.overall.toFixed(1)}/10; price: ${priceText(l)}.`;
 }
 
 export function generateStaticParams() {
@@ -94,19 +123,22 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   if (!b) return {};
   const models = laptops.filter((l) => l.brandSlug === b.slug && l.status === "published").sort((a, c) => c.overall - a.overall);
   const top = models[0];
-  const bestHub = BEST_HUBS.has(b.slug) && models.length > 0;
-  const title = bestHub ? bestHubTitle(b.name, models) : b.seoTitle ?? (models.length
+  const cfg = models.length > 0 ? HUBS[b.slug] : undefined;
+  const single = cfg?.mode === "single";
+  const title = cfg?.mode === "best" ? bestHubTitle(b.name, models) : cfg?.mode === "single" ? cfg.title : b.seoTitle ?? (models.length
     ? `${b.name} Laptops Canada (2026): ${models.length} Tested Model${models.length === 1 ? "" : "s"}, Prices & Reviews`
     : `${b.name} Laptops Canada (2026): Reviews & Buying Advice`);
-  const description = bestHub
-    ? `${bestHubLede(b.name, models)} Scores, battery and weight from our own tests; prices checked ${longDate(PRICES_CHECKED)}.`
+  const description = cfg?.mode === "best"
+    ? `${bestHubLede(b.name, models, cfg)} Scores, battery and weight from our own tests.`
+    : single
+    ? singleHubLede(models[0])
     : b.lede
     ? fillLede(b.lede).split(/(?<=\.)\s/)[0]
     : top
-    ? `Our top-rated ${b.name} laptop is the ${top.model} (${top.overall.toFixed(1)}/10, from ${formatCAD(lowestPrice(top))} CAD). ${b.overview.split(". ")[0]}.`.slice(0, 200)
+    ? `Our top-rated ${b.name} laptop is the ${top.model} (${top.overall.toFixed(1)}/10, ${priceInline(top)}). ${b.overview.split(". ")[0]}.`.slice(0, 200)
     : b.overview.slice(0, 160);
   return {
-    title: bestHub ? { absolute: title } : title,
+    title: cfg ? { absolute: title } : title,
     description,
     alternates: { canonical: `/laptop/reviews/${b.slug}` },
     openGraph: { title, description, url: `/laptop/reviews/${b.slug}` },
@@ -119,7 +151,9 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
   if (!b) notFound();
   const models = laptops.filter((l) => l.brandSlug === b.slug).sort((a, c) => c.overall - a.overall);
   const hasBestList = !!getBestCategory(b.slug);
-  const bestHub = BEST_HUBS.has(b.slug) && models.length > 0;
+  const cfg = models.length > 0 ? HUBS[b.slug] : undefined;
+  const bestHub = cfg?.mode === "best";
+  const single = cfg?.mode === "single";
   const needRows = bestHub ? picksByNeed(models) : [];
 
   // Best-list rankings any of this brand's tested models qualify for (excluding
@@ -156,7 +190,13 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
   const top = models[0];
   const onAmazon = models.filter((m) => hasAmazonListing(m.id));
   const faq = [
-    ...(top ? [{ q: `What is the best ${b.name} laptop?`, a: `The best ${b.name} laptop we have tested is the ${top.model}, which scored ${top.overall.toFixed(1)}/10 and costs from ${formatCAD(lowestPrice(top))} CAD.${models[1] ? ` The ${models[1].model} (${models[1].overall.toFixed(1)}/10, ${formatCAD(lowestPrice(models[1]))}) is the runner-up.` : ""}` }] : []),
+    ...(top ? [{ q: `What is the best ${b.name} laptop?`, a: `The best ${b.name} laptop we have tested is the ${top.model}, which scored ${top.overall.toFixed(1)}/10 (price: ${priceText(top)}).${models[1] ? ` The ${models[1].model} (${models[1].overall.toFixed(1)}/10, ${formatCAD(lowestPrice(models[1]))}) is the runner-up.` : ""}` }] : []),
+    ...(models.length > 1
+      ? [{
+          q: `How much does a ${b.name} laptop cost in Canada?`,
+          a: `When we tested them (${monthYearOf(PRICES_RECORDED)}), the ${models.length} ${b.name} laptops we reviewed cost ${formatCAD(Math.min(...models.map(lowestPrice)))} to ${formatCAD(Math.max(...models.map(lowestPrice)))} CAD at Canadian retailers. We have not re-checked every price since, so check the retailer for today's price.`,
+        }]
+      : []),
     ...b.faq,
     ...(models.length && !b.faq.some((f) => /amazon/i.test(f.q))
       ? [{
@@ -174,12 +214,31 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
       <Breadcrumbs items={[{ label: "Laptops", href: "/laptop" }, { label: "Brands", href: "/laptop/brands" }, { label: b.name }]} />
       <div className="container-site pb-12">
         <header className="mb-6">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{bestHub ? `Best ${b.name} Laptops in Canada (2026)` : `${b.name} Laptops in Canada`}</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{bestHub ? `Best ${b.name} Laptops in Canada (2026)` : cfg?.mode === "single" ? cfg.title.split(":")[0] : `${b.name} Laptops in Canada`}</h1>
           {b.lede && <p className="mt-4 max-w-3xl text-lg text-ink-900">{fillLede(b.lede)}</p>}
-          {bestHub && (
+          {single && (
             <>
-              <p className="mt-4 max-w-3xl text-lg text-ink-900">{bestHubLede(b.name, models)}</p>
-              <p className="mt-1 text-xs text-ink-500">{models.length} {b.name} model{models.length === 1 ? "" : "s"} tested · CAD prices checked {longDate(PRICES_CHECKED)} · Updated {longDate(b.updated ?? CONTENT_UPDATED)}</p>
+              <p className="mt-4 max-w-3xl text-lg text-ink-900">{singleHubLede(models[0])}</p>
+              <section id="specs-price" className="mt-5 max-w-3xl">
+                <h2 className="mb-3 text-xl font-bold">{b.name} {models[0].model}: specs and price</h2>
+                <div className="overflow-x-auto rounded-md border border-line">
+                  <table className="w-full text-sm">
+                    <tbody className="divide-y divide-slate-100">
+                      <tr><th scope="row" className="w-48 bg-frost p-3 text-left font-semibold text-ink-700">Our score</th><td className="p-3"><ScoreBadge score={models[0].overall} /></td></tr>
+                      {keySpecs(models[0]).map(([k, v]) => (
+                        <tr key={k}><th scope="row" className="w-48 bg-frost p-3 text-left font-semibold text-ink-700">{k}</th><td className="p-3">{v}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3"><Link href={laptopHref(models[0])} className="link font-semibold">Read the full {models[0].model} review</Link></p>
+              </section>
+            </>
+          )}
+          {cfg?.mode === "best" && (
+            <>
+              <p className="mt-4 max-w-3xl text-lg text-ink-900">{bestHubLede(b.name, models, cfg)}</p>
+              <p className="mt-1 text-xs text-ink-500">{models.length} {b.name} model{models.length === 1 ? "" : "s"} tested · prices at time of testing ({monthYearOf(PRICES_RECORDED)}) unless marked checked · Updated {longDate(b.updated ?? CONTENT_UPDATED)}</p>
               <section id="pick-by-need" className="mt-5">
                 <h2 className="mb-3 text-xl font-bold">Which {b.name} laptop should you buy? Pick by need</h2>
                 <div className="overflow-x-auto rounded-md border border-line">
@@ -192,7 +251,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                         <tr key={r.need}>
                           <td className="p-3 font-semibold">{r.need}</td>
                           <td className="p-3">{b.name} {r.laptop.model}</td>
-                          <td className="p-3">{formatCAD(lowestPrice(r.laptop))}</td>
+                          <td className="p-3">{priceCell(r.laptop)}</td>
                           <td className="p-3"><ScoreBadge score={r.laptop.overall} /></td>
                           <td className="p-3"><Link href={laptopHref(r.laptop)} className="link">{r.laptop.model} review</Link></td>
                         </tr>
@@ -200,7 +259,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2 text-xs text-ink-500">Lowest in-stock price at Canadian retailers, checked {longDate(PRICES_CHECKED)}. Scores from our lab tests (<Link href="/laptop/learn/how-we-test" className="link">how we test</Link>).</p>
+                <p className="mt-2 text-xs text-ink-500">Prices: {PRICE_TABLE_NOTE} Scores from our lab tests (<Link href="/laptop/learn/how-we-test" className="link">how we test</Link>).</p>
               </section>
             </>
           )}
@@ -209,12 +268,12 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             <div id="quick-answer" className="mt-4 max-w-3xl rounded-md border border-brand-200 bg-brand-50 p-4">
               <p className="text-xs font-bold text-brand-700">{bestHub ? `${b.name} laptops by the numbers` : "Quick answer"}</p>
               <p className="mt-1 text-ink-900">
-                {!bestHub && <>The best {b.name} laptop we have tested is the <Link href={laptopHref(stats.top)} className="link font-semibold">{stats.top.model}</Link> ({stats.top.overall.toFixed(1)}/10, from {formatCAD(lowestPrice(stats.top))} CAD).</>}
+                {!bestHub && <>The best {b.name} laptop we have tested is the <Link href={laptopHref(stats.top)} className="link font-semibold">{stats.top.model}</Link> ({stats.top.overall.toFixed(1)}/10; {priceText(stats.top)}).</>}
                 {bestHub && <>Top score: <Link href={laptopHref(stats.top)} className="link font-semibold">{stats.top.model}</Link> ({stats.top.overall.toFixed(1)}/10).</>}
                 {stats.count > 1 && <>
-                  {" "}Across {stats.count} tested {b.name} models, scores range from {stats.scoreMin.toFixed(1)} to {stats.scoreMax.toFixed(1)} (median {stats.scoreMedian.toFixed(1)}) and prices from {formatCAD(stats.priceMin)} to {formatCAD(stats.priceMax)}.
+                  {" "}Across {stats.count} tested {b.name} models, scores range from {stats.scoreMin.toFixed(1)} to {stats.scoreMax.toFixed(1)} (median {stats.scoreMedian.toFixed(1)}) and prices at time of testing ({monthYearOf(PRICES_RECORDED)}) from {formatCAD(stats.priceMin)} to {formatCAD(stats.priceMax)}.
                   {" "}Longest battery: {stats.longestBattery.model} ({stats.longestBattery.test.batteryWebHours} h). Lightest: {stats.lightest.model} ({stats.lightest.weightKg} kg).
-                  {stats.cheapest.id !== stats.top.id && <> Cheapest: {stats.cheapest.model} ({formatCAD(lowestPrice(stats.cheapest))}).</>}
+                  {stats.cheapest.id !== stats.top.id && <> Cheapest at testing: {stats.cheapest.model} ({formatCAD(lowestPrice(stats.cheapest))}).</>}
                 </>}
               </p>
               <p className="mt-2 text-xs text-ink-500">Computed from our lab results · Updated {b.updated ?? CONTENT_UPDATED} · <Link href="/laptop/learn/how-we-test" className="link">How we test</Link></p>
@@ -230,7 +289,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
               <div>
                 <p className="text-xs font-bold text-brand-700">Top-rated {b.name} laptop</p>
                 <p className="mt-1 text-lg text-ink-900">
-                  <Link href={laptopHref(top)} className="font-bold text-brand-700 hover:underline">{b.name} {top.model}</Link>: <strong>{top.overall.toFixed(1)}/10</strong> in our tests, from <strong>{formatCAD(lowestPrice(top))}</strong>. {top.bestFor}.
+                  <Link href={laptopHref(top)} className="font-bold text-brand-700 hover:underline">{b.name} {top.model}</Link>: <strong>{top.overall.toFixed(1)}/10</strong> in our tests; price {priceText(top)}. {top.bestFor}.
                 </p>
                 <AmazonButton laptop={top} className="mt-3 sm:max-w-xs" />
               </div>
@@ -288,7 +347,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
               <div className="overflow-x-auto rounded-md border border-line">
                 <table className="w-full text-sm">
                   <thead className="bg-frost text-left text-xs text-ink-400">
-                    <tr><th className="p-3">Model</th><th className="p-3">Score</th><th className="p-3">CPU</th><th className="p-3">Battery</th><th className="p-3">Weight</th><th className="p-3">Price</th><th className="p-3"></th></tr>
+                    <tr><th className="p-3">Model</th><th className="p-3">Score</th><th className="p-3">CPU</th><th className="p-3">GPU</th><th className="p-3">RAM</th><th className="p-3">Screen</th><th className="p-3">Battery</th><th className="p-3">Weight</th><th className="p-3">1080p FPS</th><th className="p-3">4K export</th><th className="p-3">Price</th><th className="p-3"></th></tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {models.map((l) => (
@@ -296,9 +355,14 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                         <td className="p-3"><Link href={laptopHref(l)} className="link font-medium">{l.model}</Link></td>
                         <td className="p-3"><ScoreBadge score={l.overall} /></td>
                         <td className="p-3">{l.cpu}</td>
+                        <td className="p-3">{l.gpu}</td>
+                        <td className="p-3">{l.ram} GB</td>
+                        <td className="p-3">{l.screenSize}&quot; {l.panelType.split(" ")[0]}, {l.refreshRate} Hz</td>
                         <td className="p-3">{l.test.batteryWebHours} h</td>
                         <td className="p-3">{l.weightKg} kg</td>
-                        <td className="p-3">{formatCAD(lowestPrice(l))}</td>
+                        <td className="p-3">{l.test.gamingFps1080pHigh}</td>
+                        <td className="p-3">{l.test.videoExportMinutes} min</td>
+                        <td className="p-3">{priceCell(l)}</td>
                         <td className="p-3"><a href={laptopAmazonLink(l)} target="_blank" rel="sponsored nofollow noopener" className="whitespace-nowrap font-bold text-[#C45500] hover:underline">Amazon</a></td>
                       </tr>
                     ))}

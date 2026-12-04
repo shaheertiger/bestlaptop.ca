@@ -92,6 +92,9 @@ export interface Laptop {
   msrp: number; // CAD
   currentPrice: number; // CAD
   retailers: Retailer[];
+  /** A CAD price verified on a retailer or brand site for the tested configuration. Without it,
+   *  prices are the ones recorded at testing time and must be labelled that way. */
+  priceCheck?: { price: number; retailer: string; url: string; date: string /* ISO */; note?: string };
 
   // Configuration
   cpu: string;
