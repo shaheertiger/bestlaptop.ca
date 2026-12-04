@@ -14,7 +14,7 @@ import { bestCategories, getBestCategory, categoryPicks } from "@/data/categorie
 import { laptopHref, laptops } from "@/data/laptops";
 import { comparisons, comparisonLaptops } from "@/data/comparisons";
 import { formatCAD, lowestPrice } from "@/lib/scoring";
-import { SITE, CONTENT_UPDATED } from "@/lib/site";
+import { SITE, CONTENT_UPDATED, PRICES_CHECKED, longDate } from "@/lib/site";
 import { frByEnSlug } from "@/data/fr";
 import type { BestCategory, Laptop } from "@/lib/types";
 
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     ? `Our #1 pick: ${top.brand} ${top.model}, ${top.overall.toFixed(1)}/10, from ${formatCAD(lowestPrice(top))} CAD.` +
       (value ? ` Best value: ${value.brand} ${value.model}, ${formatCAD(lowestPrice(value))}.` : "") +
       ` ${picks.length} laptop${picks.length === 1 ? "" : "s"} tested & ranked.` +
-      ` Updated ${monthYear(CONTENT_UPDATED)}.`
+      ` Updated ${monthYear(c.updated ?? CONTENT_UPDATED)}.`
     : c.intro.slice(0, 155);
   const url = `/laptop/reviews/best/${c.slug}`;
   const fr = frByEnSlug(c.slug);
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
       canonical: url,
       ...(fr ? { languages: { "en-CA": url, "fr-CA": `/fr/${fr.slug}`, "x-default": url } } : {}),
     },
-    openGraph: { type: "article", title, description, url, modifiedTime: CONTENT_UPDATED },
+    openGraph: { type: "article", title, description, url, modifiedTime: c.updated ?? CONTENT_UPDATED },
     twitter: { title, description },
   };
 }
@@ -90,7 +90,9 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
   const picks = categoryPicks(cat);
   if (picks.length === 0) notFound();
 
-  const updated = CONTENT_UPDATED;
+  const updated = cat.updated ?? CONTENT_UPDATED;
+  // Lists edited after the site-wide review lead with the comparison table.
+  const tableFirst = !!cat.updated;
   const top = picks[0];
   const value = bestValuePick(picks);
   const label = topicLabel(cat);
@@ -189,58 +191,8 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
     .filter((c): c is BestCategory => !!c)
     .slice(0, 10);
 
-  return (
-    <>
-      <SecondaryNav active={cat.slug} />
-      <Breadcrumbs items={[{ label: "Laptops", href: "/laptop" }, { label: "Best", href: "/laptop/reviews/best/laptop" }, { label: cat.navLabel }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graphLd) }} />
-
-      <div className="container-site grid gap-8 pb-12 lg:grid-cols-[1fr_280px]">
-        <div className="min-w-0">
-          <header>
-            <h1 className="text-3xl font-extrabold sm:text-4xl">{cat.h1}</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-400">
-              <span className="inline-flex items-center rounded-full bg-accent-500/10 px-2.5 py-0.5 text-xs font-bold text-accent-600">Updated for 2026</span>
-              {frByEnSlug(cat.slug) && <Link href={`/fr/${frByEnSlug(cat.slug)!.slug}`} hrefLang="fr-CA" lang="fr-CA" className="link">Version française</Link>}
-              <span>Last updated <time dateTime={updated}>{monthYear(updated)}</time> · {picks.length} laptop{picks.length === 1 ? "" : "s"} ranked · Test Bench {SITE.testBench}</span>
-            </div>
-            {/* Quick answer: the direct, quotable answer in the first screen. */}
-            <div id="quick-answer" className="mt-5 scroll-mt-20 rounded-md border-2 border-brand-200 bg-brand-50 p-5">
-              <p className="text-xs font-bold text-brand-700">Quick answer</p>
-              {cat.quickAnswer ? (
-                <p className="mt-2 text-lg text-ink-900">{cat.quickAnswer(picks)}</p>
-              ) : (
-              <p className="mt-2 text-lg text-ink-900">
-                The best {label} is the{" "}
-                <Link href={laptopHref(top)} className="font-bold text-brand-700 hover:underline">{top.brand} {top.model}</Link>, scoring{" "}
-                <strong>{top.overall.toFixed(1)}/10</strong> in our tests{metric ? <> ({metric.label}: <strong>{metric.value(top)}</strong>)</> : null}, from{" "}
-                <strong>{formatCAD(lowestPrice(top))}</strong>.
-                {value && <> Best value: the <Link href={laptopHref(value)} className="font-semibold text-brand-700 hover:underline">{value.brand} {value.model}</Link> at {formatCAD(lowestPrice(value))}.</>}
-              </p>
-              )}
-              <p className="mt-2 text-xs text-ink-500">Ranked by {rankedBy}.</p>
-              <AmazonButton laptop={top} className="mt-4 sm:max-w-xs" />
-            </div>
-
-            {/* Quick picks: top three with image and a buy button, in the first screen on desktop. */}
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              {shown.slice(0, 3).map((l, i) => (
-                <div key={l.id} className="card flex flex-col p-3">
-                  <p className=" text-xs font-bold text-brand-700">{cat.sort ? `#${i + 1}` : ROLES[i]}</p>
-                  <Link href={`#pick-${i}`} className="mt-2 block"><ProductImage laptop={l} size={300} className="aspect-[4/3] w-full" /></Link>
-                  <p className="mt-2 line-clamp-2 text-sm font-semibold leading-snug"><Link href={laptopHref(l)} className="hover:text-brand-700">{l.brand} {l.model}</Link></p>
-                  <p className="mt-0.5 text-xs text-ink-500">{l.overall.toFixed(1)}/10 · {formatCAD(lowestPrice(l))}</p>
-                  <AmazonButton laptop={l} size="sm" label="Check price" note={false} className="mt-auto pt-3" />
-                </div>
-              ))}
-            </div>
-            <div className="mt-4"><AuthorBox updated={updated} testBench={SITE.testBench} /></div>
-            <p className="mt-4 text-lg text-ink-700">{cat.intro}</p>
-            <p className="mt-2 text-ink-600">{cat.criteria}</p>
-            <div className="mt-4"><AffiliateDisclosure /></div>
-          </header>
-
-          {/* Summary table */}
+  // Comparison table ("Our picks at a glance"); rendered at the top of lists with `updated`.
+  const summaryTable = (
           <section id="summary" className="mt-8 scroll-mt-20">
             <h2 className="mb-3 text-2xl font-bold">Our picks at a glance</h2>
             <div className="overflow-x-auto rounded-md border border-line">
@@ -272,7 +224,64 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                 </tbody>
               </table>
             </div>
+            {cat.updated && <p className="mt-2 text-xs text-ink-500">Lowest in-stock price at Canadian retailers, in CAD, checked {longDate(PRICES_CHECKED)}.</p>}
           </section>
+  );
+
+  return (
+    <>
+      <SecondaryNav active={cat.slug} />
+      <Breadcrumbs items={[{ label: "Laptops", href: "/laptop" }, { label: "Best", href: "/laptop/reviews/best/laptop" }, { label: cat.navLabel }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graphLd) }} />
+
+      <div className="container-site grid gap-8 pb-12 lg:grid-cols-[1fr_280px]">
+        <div className="min-w-0">
+          <header>
+            <h1 className="text-3xl font-extrabold sm:text-4xl">{cat.h1}</h1>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-400">
+              <span className="inline-flex items-center rounded-full bg-accent-500/10 px-2.5 py-0.5 text-xs font-bold text-accent-600">{cat.updated ? `Updated ${monthYear(updated)}` : "Updated for 2026"}</span>
+              {frByEnSlug(cat.slug) && <Link href={`/fr/${frByEnSlug(cat.slug)!.slug}`} hrefLang="fr-CA" lang="fr-CA" className="link">Version française</Link>}
+              <span>Last updated <time dateTime={updated}>{monthYear(updated)}</time> · {picks.length} laptop{picks.length === 1 ? "" : "s"} ranked · Test Bench {SITE.testBench}</span>
+            </div>
+            {/* Quick answer: the direct, quotable answer in the first screen. */}
+            <div id="quick-answer" className="mt-5 scroll-mt-20 rounded-md border-2 border-brand-200 bg-brand-50 p-5">
+              <p className="text-xs font-bold text-brand-700">Quick answer</p>
+              {cat.quickAnswer ? (
+                <p className="mt-2 text-lg text-ink-900">{cat.quickAnswer(picks)}</p>
+              ) : (
+              <p className="mt-2 text-lg text-ink-900">
+                The best {label} is the{" "}
+                <Link href={laptopHref(top)} className="font-bold text-brand-700 hover:underline">{top.brand} {top.model}</Link>, scoring{" "}
+                <strong>{top.overall.toFixed(1)}/10</strong> in our tests{metric ? <> ({metric.label}: <strong>{metric.value(top)}</strong>)</> : null}, from{" "}
+                <strong>{formatCAD(lowestPrice(top))}</strong>{cat.updated && <> CAD (checked {longDate(PRICES_CHECKED)})</>}.
+                {value && <> Best value: the <Link href={laptopHref(value)} className="font-semibold text-brand-700 hover:underline">{value.brand} {value.model}</Link> at {formatCAD(lowestPrice(value))}.</>}
+              </p>
+              )}
+              <p className="mt-2 text-xs text-ink-500">Ranked by {rankedBy}.</p>
+              <AmazonButton laptop={top} className="mt-4 sm:max-w-xs" />
+            </div>
+
+            {tableFirst && summaryTable}
+
+            {/* Quick picks: top three with image and a buy button, in the first screen on desktop. */}
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {shown.slice(0, 3).map((l, i) => (
+                <div key={l.id} className="card flex flex-col p-3">
+                  <p className=" text-xs font-bold text-brand-700">{cat.sort ? `#${i + 1}` : ROLES[i]}</p>
+                  <Link href={`#pick-${i}`} className="mt-2 block"><ProductImage laptop={l} size={300} className="aspect-[4/3] w-full" /></Link>
+                  <p className="mt-2 line-clamp-2 text-sm font-semibold leading-snug"><Link href={laptopHref(l)} className="hover:text-brand-700">{l.brand} {l.model}</Link></p>
+                  <p className="mt-0.5 text-xs text-ink-500">{l.overall.toFixed(1)}/10 · {formatCAD(lowestPrice(l))}</p>
+                  <AmazonButton laptop={l} size="sm" label="Check price" note={false} className="mt-auto pt-3" />
+                </div>
+              ))}
+            </div>
+            <div className="mt-4"><AuthorBox updated={updated} testBench={SITE.testBench} /></div>
+            <p className="mt-4 text-lg text-ink-700">{cat.intro}</p>
+            <p className="mt-2 text-ink-600">{cat.criteria}</p>
+            <div className="mt-4"><AffiliateDisclosure /></div>
+          </header>
+
+          {!tableFirst && summaryTable}
 
           {/* Recommendation sections */}
           <div className="mt-8 space-y-8">

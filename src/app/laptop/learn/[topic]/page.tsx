@@ -7,7 +7,7 @@ import { FAQ, TableOfContents } from "@/components/blocks";
 import { Newsletter } from "@/components/Newsletter";
 import { guides, getGuide } from "@/data/guides";
 import { laptops, laptopHref } from "@/data/laptops";
-import { SITE } from "@/lib/site";
+import { SITE, longDate } from "@/lib/site";
 import { ProductImage } from "@/components/ProductImage";
 import { AmazonButton } from "@/components/AmazonButton";
 import { formatCAD, lowestPrice } from "@/lib/scoring";
@@ -52,11 +52,32 @@ function linkify(text: string): React.ReactNode {
 }
 
 // Render a guide section body, supporting "### " sub-headings, "- " bullet
-// lists, and inline [label](/url) links so long-form articles read well.
+// lists, "| a | b |" tables (first row = header) and inline [label](/url) links
+// so long-form articles read well.
 function renderBlocks(body: string[]) {
   const out: React.ReactNode[] = [];
   let list: string[] = [];
+  let rows: string[][] = [];
+  const flushTable = (key: string) => {
+    if (rows.length) {
+      const [head, ...rest] = rows;
+      out.push(
+        <div key={`tbl-${key}`} className="mb-4 overflow-x-auto rounded-md border border-line">
+          <table className="w-full text-sm">
+            <thead className="bg-frost text-left text-xs text-ink-400">
+              <tr>{head.map((h, i) => <th key={i} className="p-3">{h}</th>)}</tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {rest.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={`p-3 ${j === 0 ? "font-semibold" : ""}`}>{linkify(c)}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>,
+      );
+      rows = [];
+    }
+  };
   const flush = (key: string) => {
+    flushTable(key);
     if (list.length) {
       out.push(
         <ul key={`ul-${key}`} className="mb-4 list-disc space-y-1 pl-5">
@@ -67,7 +88,11 @@ function renderBlocks(body: string[]) {
     }
   };
   body.forEach((line, i) => {
-    if (line.startsWith("- ")) {
+    if (line.startsWith("| ")) {
+      if (list.length) flush(`${i}`);
+      rows.push(line.replace(/^\|\s*|\s*\|$/g, "").split(/\s*\|\s*/));
+    } else if (line.startsWith("- ")) {
+      flushTable(`${i}`);
       list.push(line.slice(2));
     } else if (line.startsWith("### ")) {
       flush(`${i}`);
@@ -135,7 +160,7 @@ export default async function GuidePage({ params }: { params: Promise<{ topic: s
         <article className="min-w-0">
           <span className="chip">{g.category}</span>
           <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">{g.h1}</h1>
-          <p className="mt-2 text-sm text-ink-400">Updated {g.updated} · {g.readingTime} min read · BestLaptop.ca Test Team</p>
+          <p className="mt-2 text-sm text-ink-400">Updated <time dateTime={g.updated}>{longDate(g.updated)}</time> · {g.readingTime} min read · BestLaptop.ca Test Team</p>
 
           <div className="guide-answer mt-5 rounded-md border-l-4 border-brand-500 bg-brand-50 p-4">
             <p className="font-semibold text-ink-900">Short answer</p>

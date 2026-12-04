@@ -9,12 +9,14 @@ import { ProsCons, RetailerButtons, AffiliateDisclosure, AuthorBox, FAQ, Section
 import { Newsletter } from "@/components/Newsletter";
 import { AmazonButton } from "@/components/AmazonButton";
 import { amazonImage, laptopAmazonLink } from "@/lib/affiliate";
-import { laptops, getLaptop, laptopHref } from "@/data/laptops";
+import { laptops, getLaptop, getLaptopById, laptopHref } from "@/data/laptops";
 import { comparisons, comparisonLaptops } from "@/data/comparisons";
 import { DEFAULT_WEIGHTS, WEIGHT_LABELS, formatCAD, lowestPrice } from "@/lib/scoring";
 import { laptopRankings, reviewQuickAnswer, reviewFaq, metricRank, ordinalRank, reviewMistakes, reviewSkipReasons } from "@/lib/insights";
 import { comparisons as allComparisons } from "@/data/comparisons";
-import { SITE } from "@/lib/site";
+import { SITE, PRICES_CHECKED, longDate } from "@/lib/site";
+import { getReviewBoost } from "@/data/reviewBoosts";
+import { boostTitle, boostLede, keySpecs, rivalRows, rivalSummary, boostFaq } from "@/lib/reviewBoost";
 import type { CategoryScores, UseCaseScores } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -26,10 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const l = getLaptop(brand, model);
   if (!l) return {};
   // Number in the title: the tested score is the click and citation hook.
-  const title = `${l.brand} ${l.model} Review: ${l.overall.toFixed(1)}/10, Tested in Canada`;
-  const description = `${l.metaDescription} Score ${l.overall.toFixed(1)}/10 · ${l.test.batteryWebHours} h battery · from ${formatCAD(lowestPrice(l))} CAD.`;
+  const boost = getReviewBoost(l.id);
+  const title = boost ? boostTitle(l, boost) : `${l.brand} ${l.model} Review: ${l.overall.toFixed(1)}/10, Tested in Canada`;
+  const description = boost
+    ? boostLede(l).join(" ")
+    : `${l.metaDescription} Score ${l.overall.toFixed(1)}/10 · ${l.test.batteryWebHours} h battery · from ${formatCAD(lowestPrice(l))} CAD.`;
   return {
-    title,
+    // Boosted titles end in the CAD price; drop the site-name suffix so it is less likely to be truncated.
+    title: boost ? { absolute: title } : title,
     description,
     alternates: { canonical: laptopHref(l) },
     openGraph: { type: "article", title, description, url: laptopHref(l) },
@@ -57,6 +63,10 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
     .sort((x, y) => shared(y) - shared(x))
     .slice(0, 6);
   const rankings = laptopRankings(l);
+  const boost = getReviewBoost(l.id);
+  const rival = boost ? getLaptopById(boost.rival) : undefined;
+  const rivalSlug = rival ? comparisons.find((c) => (c.a === l.id && c.b === rival.id) || (c.a === rival.id && c.b === l.id))?.slug : undefined;
+  const brandCount = laptops.filter((x) => x.brandSlug === l.brandSlug).length;
 
   // Product is the top-level entity with our editorial Review nested inside it. Google's
   // product-snippet report reads the Product node; when the Product was only the Review's
@@ -92,7 +102,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
   };
 
   // Data-driven FAQ: every answer carries this laptop's own measured numbers.
-  const faq = [
+  const faq = boost && rival ? boostFaq(l, rival, boost) : [
     ...reviewFaq(l),
     {
       q: `Where can I buy the ${l.brand} ${l.model} in Canada?`,
@@ -123,6 +133,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
   const toc = [
     { id: "quick-answer", label: "Quick answer" },
     { id: "verdict", label: "Quick verdict" },
+    ...(boost ? [{ id: "specs", label: "Key specs" }, { id: "vs-rival", label: `vs ${boost.rivalQueryName}` }] : []),
     { id: "scores", label: "Scores & breakdown" },
     { id: "use-cases", label: "Use-case scores" },
     { id: "design", label: "Design & build" },
@@ -154,12 +165,20 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
         </p>
         {/* Answer-first block: score + key measurements in the first screen (quotable on its own). */}
         <div id="quick-answer" className="mt-4 scroll-mt-20 rounded-md border border-brand-200 bg-brand-50 p-4">
-          <p className="text-xs font-bold text-brand-700">Quick answer</p>
-          <p className="mt-1 text-ink-900">{reviewQuickAnswer(l)}</p>
+          <p className="text-xs font-bold text-brand-700">{boost ? "Our verdict" : "Quick answer"}</p>
+          {boost ? (
+            <>
+              <p className="mt-1 text-lg text-ink-900">{boostLede(l).join(" ")}</p>
+              <p className="mt-2 text-ink-700">{reviewQuickAnswer(l)}</p>
+            </>
+          ) : (
+            <p className="mt-1 text-ink-900">{reviewQuickAnswer(l)}</p>
+          )}
           <p className="mt-2 text-xs text-ink-500">
             Source: BestLaptop.ca lab measurements, Test Bench {l.testBench} · Last verified {l.testedDate} ·{" "}
             <Link href="/laptop/learn/how-we-test" className="link">How we test</Link> ·{" "}
-            <Link href={laptopHref(l) + "/test-results"} className="link">All {l.model} test results</Link>
+            <Link href={laptopHref(l) + "/test-results"} className="link">All {l.model} test results</Link> ·{" "}
+            <Link href={`/laptop/reviews/${l.brandSlug}`} className="link">Best {l.brand} laptops in Canada ({brandCount} tested)</Link>
           </p>
         </div>
       </div>
@@ -222,6 +241,46 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
             </SectionCard>
 
             <section id="proscons"><ProsCons pros={l.pros} cons={l.cons} /></section>
+
+            {boost && (
+              <section id="specs" className="scroll-mt-20">
+                <h2 className="mb-3 text-2xl font-bold">{l.brand} {m} key specs (as tested)</h2>
+                <div className="overflow-x-auto rounded-md border border-line">
+                  <table className="w-full text-sm">
+                    <tbody className="divide-y divide-slate-100">
+                      {keySpecs(l).map(([k, v]) => (
+                        <tr key={k}><th scope="row" className="w-48 bg-frost p-3 text-left font-semibold text-ink-700">{k}</th><td className="p-3">{v}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {boost && rival && (
+              <section id="vs-rival" className="scroll-mt-20">
+                <h2 className="mb-3 text-2xl font-bold">{boost.queryName} vs {boost.rivalQueryName}</h2>
+                <p className="mb-4 text-ink-700">{rivalSummary(l, rival, boost)}</p>
+                <div className="overflow-x-auto rounded-md border border-line">
+                  <table className="w-full text-sm">
+                    <thead className="bg-frost text-left text-xs text-ink-400">
+                      <tr><th className="p-3"></th><th className="p-3">{l.brand} {l.model}</th><th className="p-3"><Link href={laptopHref(rival)} className="link">{rival.brand} {rival.model}</Link></th></tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {rivalRows(l, rival).map((row) => (
+                        <tr key={row.label}>
+                          <th scope="row" className="p-3 text-left font-semibold text-ink-700">{row.label}</th>
+                          <td className={`p-3 ${row.win === "a" ? "font-bold text-brand-700" : ""}`}>{row.a}</td>
+                          <td className={`p-3 ${row.win === "b" ? "font-bold text-brand-700" : ""}`}>{row.b}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-2 text-xs text-ink-500">Bold = better result in our tests. Prices in CAD, checked {longDate(PRICES_CHECKED)}.</p>
+                {rivalSlug && <p className="mt-3"><Link href={`/laptop/compare/${rivalSlug}`} className="link font-semibold">Full {boost.queryName} vs {boost.rivalQueryName} comparison</Link></p>}
+              </section>
+            )}
 
             {/* Score breakdown */}
             <section id="scores" className="scroll-mt-20">
@@ -293,8 +352,14 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
               <p>The {m}&apos;s RAM ({l.ram}GB {l.ramType}) is {l.ramUpgradeable ? "user-upgradeable" : "soldered and not upgradeable, so size up at purchase"}, and its storage ({l.storage}GB {l.storageType}) is {l.storageUpgradeable ? "user-replaceable" : "not user-replaceable"}. It runs {l.os}.</p>
             </SectionCard>
 
-            <SectionCard id="pricing" title={`How much does the ${m} cost in Canada?`}>
+            <SectionCard id="pricing" title={boost ? `How much does the ${m} cost in Canada, and what warranty does it have?` : `How much does the ${m} cost in Canada?`}>
               <p>The {m} currently sells for around {formatCAD(lowestPrice(l))} CAD in Canada, against an MSRP of {formatCAD(l.msrp)}{l.msrp > lowestPrice(l) ? ` (${Math.round(((l.msrp - lowestPrice(l)) / l.msrp) * 100)}% off)` : ""}. {l.scores.value < 7 ? "It makes the most sense when discounted." : `At ${formatCAD(lowestPrice(l))} it earns a value score of ${l.scores.value.toFixed(1)}.`}</p>
+              {boost && (
+                <>
+                  <p>Prices checked {longDate(PRICES_CHECKED)}: {l.retailers.map((r) => `${r.name} ${formatCAD(r.price)}${r.inStock ? "" : " (out of stock)"}`).join(" · ")}.</p>
+                  <p><span className="font-semibold">Warranty in Canada:</span> {l.warranty} from {l.brand}. Retailers such as Best Buy Canada sell their own protection plans separately; compare the cost with {l.brand}&apos;s extended coverage before adding one.</p>
+                </>
+              )}
               <RetailerButtons laptop={l} />
             </SectionCard>
 
