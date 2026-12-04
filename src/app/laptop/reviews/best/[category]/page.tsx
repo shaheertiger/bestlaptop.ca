@@ -14,7 +14,8 @@ import { bestCategories, getBestCategory, categoryPicks } from "@/data/categorie
 import { laptopHref, laptops } from "@/data/laptops";
 import { comparisons, comparisonLaptops } from "@/data/comparisons";
 import { formatCAD, lowestPrice } from "@/lib/scoring";
-import { SITE, CONTENT_UPDATED, PRICES_CHECKED, longDate } from "@/lib/site";
+import { SITE, CONTENT_UPDATED, monthYearOf, PRICES_RECORDED } from "@/lib/site";
+import { priceCell, priceInline, priceText, PRICE_TABLE_NOTE } from "@/lib/price";
 import { frByEnSlug } from "@/data/fr";
 import type { BestCategory, Laptop } from "@/lib/types";
 
@@ -62,8 +63,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const title = c.seoTitle ?? `${c.title} (2026): ${n} Tested Pick${n === 1 ? "" : "s"}`;
   const value = bestValuePick(picks);
   const description = top
-    ? `Our #1 pick: ${top.brand} ${top.model}, ${top.overall.toFixed(1)}/10, from ${formatCAD(lowestPrice(top))} CAD.` +
-      (value ? ` Best value: ${value.brand} ${value.model}, ${formatCAD(lowestPrice(value))}.` : "") +
+    ? `Our #1 pick: ${top.brand} ${top.model}, ${top.overall.toFixed(1)}/10 (${priceInline(top)}).` +
+      (value ? ` Best value: ${value.brand} ${value.model} (${priceInline(value)}).` : "") +
       ` ${picks.length} laptop${picks.length === 1 ? "" : "s"} tested & ranked.` +
       ` Updated ${monthYear(c.updated ?? CONTENT_UPDATED)}.`
     : c.intro.slice(0, 155);
@@ -109,10 +110,10 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
   // so a laptop that appears on several lists gets different copy on each.
   const why = (l: Laptop, i: number) => {
     const m = metric ? `${metric.label}: ${metric.value(l)}` : `${l.overall.toFixed(1)}/10`;
-    if (i === 0) return `Ranked #1 of ${picks.length} on our ${listName} list (${m}; ${l.overall.toFixed(1)}/10 overall, ${formatCAD(lowestPrice(l))}).`;
+    if (i === 0) return `Ranked #1 of ${picks.length} on our ${listName} list (${m}; ${l.overall.toFixed(1)}/10 overall; ${priceInline(l)}).`;
     const d = lowestPrice(l) - lowestPrice(top);
     const priceCmp = d === 0 ? "the same price as" : d < 0 ? `${formatCAD(-d)} less than` : `${formatCAD(d)} more than`;
-    return `Ranked #${i + 1} of ${picks.length} here (${m}${metric ? ` vs ${metric.value(top)} for #1` : ""}); ${l.overall.toFixed(1)}/10 overall and ${priceCmp} the ${top.model}.`;
+    return `Ranked #${i + 1} of ${picks.length} here (${m}${metric ? ` vs ${metric.value(top)} for #1` : ""}); ${l.overall.toFixed(1)}/10 overall and ${priceCmp} the ${top.model} at time-of-testing prices.`;
   };
   const prices = picks.map(lowestPrice);
   const range = (xs: number[], unit: string, digits = 1) => {
@@ -174,14 +175,14 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
   };
 
   const faq = [
-    { q: `What is the best ${label}?`, a: `Our top pick is the ${top.brand} ${top.model}, which scored ${top.overall.toFixed(1)}/10 in our testing and costs from ${formatCAD(lowestPrice(top))} CAD.${value ? ` For less money, the ${value.brand} ${value.model} (${formatCAD(lowestPrice(value))}) is the best value.` : ""}` },
+    { q: `What is the best ${label}?`, a: `Our top pick is the ${top.brand} ${top.model}, which scored ${top.overall.toFixed(1)}/10 in our testing (price: ${priceText(top)}).${value ? ` For less money, the ${value.brand} ${value.model} (${formatCAD(lowestPrice(value))}) is the best value.` : ""}` },
     ...(cat.faq ?? []),
     { q: `How did you rank the ${listName.replace(/^Best /, "").toLowerCase()}?`, a: `By ${rankedBy}. ${picks.length} of the ${laptops.length} laptops we have tested qualify, and every number comes from our own lab measurements.` },
     {
       q: `How much does a good ${label.replace(/ in Canada$/, "")} cost in Canada?`,
       a: picks.length > 1
-        ? `Our ${picks.length} picks cost ${formatCAD(Math.min(...prices))} to ${formatCAD(Math.max(...prices))} CAD; the #1 pick is ${formatCAD(lowestPrice(top))}. Prices are from Canadian retailers and change daily.`
-        : `Our pick costs ${formatCAD(lowestPrice(top))} CAD at Canadian retailers; prices change daily.`,
+        ? `When we tested them (${monthYearOf(PRICES_RECORDED)}), our ${picks.length} picks cost ${formatCAD(Math.min(...prices))} to ${formatCAD(Math.max(...prices))} CAD at Canadian retailers and the #1 pick was ${formatCAD(lowestPrice(top))}. Prices change often, so check the retailer for today's price.`
+        : `When we tested it (${monthYearOf(PRICES_RECORDED)}), our pick cost ${formatCAD(lowestPrice(top))} CAD at Canadian retailers. Check the retailer for today's price.`,
     },
   ];
   const relatedSlugs = [...(cat.related ?? []), ...bestCategories.filter((c) => c.group === cat.group).map((c) => c.slug)];
@@ -214,7 +215,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                       <td className="p-3"><Link href={laptopHref(l)} className="font-medium hover:text-brand-700">{l.brand} {l.model}</Link></td>
                       <td className="p-3"><ScoreBadge score={l.overall} /></td>
                       {metric && <td className="p-3">{metric.value(l)}</td>}
-                      <td className="p-3 font-medium">{formatCAD(lowestPrice(l))}</td>
+                      <td className="p-3 font-medium">{priceCell(l)}</td>
                       <td className="p-3 whitespace-nowrap">
                         <a href={laptopAmazonLink(l)} target="_blank" rel="sponsored nofollow noopener" className="font-bold text-[#C45500] hover:underline">Amazon</a>
                         {" · "}<a href={`#pick-${i}`} className="link">Details</a>
@@ -224,7 +225,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                 </tbody>
               </table>
             </div>
-            {cat.updated && <p className="mt-2 text-xs text-ink-500">Lowest in-stock price at Canadian retailers, in CAD, checked {longDate(PRICES_CHECKED)}.</p>}
+            <p className="mt-2 text-xs text-ink-500">Prices: {PRICE_TABLE_NOTE}</p>
           </section>
   );
 
@@ -253,8 +254,8 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                 The best {label} is the{" "}
                 <Link href={laptopHref(top)} className="font-bold text-brand-700 hover:underline">{top.brand} {top.model}</Link>, scoring{" "}
                 <strong>{top.overall.toFixed(1)}/10</strong> in our tests{metric ? <> ({metric.label}: <strong>{metric.value(top)}</strong>)</> : null}, from{" "}
-                <strong>{formatCAD(lowestPrice(top))}</strong>{cat.updated && <> CAD (checked {longDate(PRICES_CHECKED)})</>}.
-                {value && <> Best value: the <Link href={laptopHref(value)} className="font-semibold text-brand-700 hover:underline">{value.brand} {value.model}</Link> at {formatCAD(lowestPrice(value))}.</>}
+                <strong>{priceText(top)}</strong>.
+                {value && <> Best value: the <Link href={laptopHref(value)} className="font-semibold text-brand-700 hover:underline">{value.brand} {value.model}</Link> ({priceInline(value)}).</>}
               </p>
               )}
               <p className="mt-2 text-xs text-ink-500">Ranked by {rankedBy}.</p>
@@ -270,7 +271,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                   <p className=" text-xs font-bold text-brand-700">{cat.sort ? `#${i + 1}` : ROLES[i]}</p>
                   <Link href={`#pick-${i}`} className="mt-2 block"><ProductImage laptop={l} size={300} className="aspect-[4/3] w-full" /></Link>
                   <p className="mt-2 line-clamp-2 text-sm font-semibold leading-snug"><Link href={laptopHref(l)} className="hover:text-brand-700">{l.brand} {l.model}</Link></p>
-                  <p className="mt-0.5 text-xs text-ink-500">{l.overall.toFixed(1)}/10 · {formatCAD(lowestPrice(l))}</p>
+                  <p className="mt-0.5 text-xs text-ink-500">{l.overall.toFixed(1)}/10 · {priceCell(l)}</p>
                   <AmazonButton laptop={l} size="sm" label="Check price" note={false} className="mt-auto pt-3" />
                 </div>
               ))}
@@ -294,7 +295,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
             <SectionCard id="notable" title="Notable Mentions">
               <ul className="list-disc space-y-1 pl-5">
                 {picks.slice(6).map((l) => (
-                  <li key={l.id}><Link href={laptopHref(l)} className="link">{l.brand} {l.model}</Link> — {l.bestFor} ({formatCAD(lowestPrice(l))})</li>
+                  <li key={l.id}><Link href={laptopHref(l)} className="link">{l.brand} {l.model}</Link> — {l.bestFor} ({priceCell(l)})</li>
                 ))}
               </ul>
             </SectionCard>
@@ -324,7 +325,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
                         <td className="p-3">{l.test.batteryWebHours} h</td>
                         <td className="p-3">{l.test.gamingFps1080pHigh}</td>
                         <td className="p-3">{l.test.videoExportMinutes} min</td>
-                        <td className="p-3 font-medium">{formatCAD(lowestPrice(l))}</td>
+                        <td className="p-3 font-medium">{priceCell(l)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -347,8 +348,8 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
             {picks.length > 1 && (
               <SectionCard id="how-to-choose" title={`How to choose between these ${picks.length} laptops`}>
                 <p>
-                  Across these picks, prices run {formatCAD(Math.min(...prices))}–{formatCAD(Math.max(...prices))}, battery life {range(picks.map((l) => l.test.batteryWebHours), " h")} and weight {range(picks.map((l) => l.weightKg), " kg", 2)}.
-                  {cheapest.id !== top.id && <> If the {top.model} is over budget, the <Link href={laptopHref(cheapest)} className="link">{cheapest.brand} {cheapest.model}</Link> is the cheapest pick at {formatCAD(lowestPrice(cheapest))}.</>}
+                  Across these picks, prices at time of testing ran {formatCAD(Math.min(...prices))}–{formatCAD(Math.max(...prices))}, battery life {range(picks.map((l) => l.test.batteryWebHours), " h")} and weight {range(picks.map((l) => l.weightKg), " kg", 2)}.
+                  {cheapest.id !== top.id && <> If the {top.model} is over budget, the <Link href={laptopHref(cheapest)} className="link">{cheapest.brand} {cheapest.model}</Link> was the cheapest pick at {formatCAD(lowestPrice(cheapest))} when we tested it.</>}
                   {longest.id !== top.id && <> For the longest battery, the {longest.model} lasted {longest.test.batteryWebHours} h.</>}
                   {lightest.id !== top.id && lightest.id !== longest.id && <> To carry the least weight, the {lightest.model} is {lightest.weightKg} kg.</>}
                 </p>
@@ -386,7 +387,7 @@ export default async function BestListPage({ params }: { params: Promise<{ categ
               <p className="text-xs font-bold text-brand-700">Our top pick</p>
               <ProductImage laptop={top} size={300} className="mt-2 aspect-[4/3] w-full" />
               <p className="mt-2 text-sm font-semibold">{top.brand} {top.model}</p>
-              <p className="text-xs text-ink-500">{top.overall.toFixed(1)}/10 · {formatCAD(lowestPrice(top))}</p>
+              <p className="text-xs text-ink-500">{top.overall.toFixed(1)}/10 · {priceCell(top)}</p>
               <AmazonButton laptop={top} size="sm" className="mt-3" />
             </div>
             <TableOfContents items={toc} />

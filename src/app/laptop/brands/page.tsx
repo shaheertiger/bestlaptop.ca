@@ -19,6 +19,9 @@ export default function BrandsPage() {
       <div className="container-site pb-12">
         <h1 className="text-3xl font-extrabold">Laptop Brands</h1>
         <p className="mt-2 max-w-2xl text-ink-500">Each brand page covers strengths, weaknesses, the typical buyer, and every model we have reviewed.</p>
+        <p className="mt-3 max-w-2xl text-ink-700">
+          Want the brands ranked? See the <Link href="/laptop/reviews/best/brands" className="link font-semibold">best laptop brands in Canada</Link>, ranked by the lab scores of every model we have tested.
+        </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((b) => {
             const count = laptops.filter((l) => l.brandSlug === b.slug).length;

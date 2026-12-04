@@ -498,7 +498,7 @@ export const guides: Guide[] = [
         heading: "What is the cheapest way to get a Framework laptop in Canada?",
         body: [
           "In order of savings: a refurbished or B-stock unit from Framework's Outlet when it has stock; a DIY Edition of the previous-generation mainboard with RAM and an SSD you already own; then a current DIY Edition. Because the mainboard is replaceable, buying an older board now and upgrading later is a realistic plan, not a dead end.",
-          "Prices change often, so check Framework's Canadian store for current CAD pricing. Our tested Laptop 13 configuration (Ryzen AI 7 350, 16 GB, 512 GB, Windows 11) cost $1,799 CAD.",
+          "Prices change often, so check Framework's Canadian store for current CAD pricing. Our tested Laptop 13 configuration (Ryzen AI 7 350, 16 GB, 512 GB, Windows 11) cost $1,799 CAD when we tested it (June 2026).",
         ],
       },
       {
@@ -738,7 +738,7 @@ export const guides: Guide[] = [
     updated: "2026-11-17",
     readingTime: 9,
     answer:
-      "Buy a MacBook if you want the longest battery life, a premium build and smooth creative performance, and all your software runs on macOS: the MacBook Air 13 (M4) starts at $1,399. Buy a Windows laptop if you game, need Windows-only software (many engineering, CAD and accounting programs), want a touchscreen or 2-in-1, or want a good laptop for under $1,000.",
+      "Buy a MacBook if you want the longest battery life, a premium build and smooth creative performance, and all your software runs on macOS: Apple Canada's cheapest MacBook Air is now the M5 model, from $1,799 (checked December 4, 2026). Buy a Windows laptop if you game, need Windows-only software (many engineering, CAD and accounting programs), want a touchscreen or 2-in-1, or want a good laptop for under $1,000.",
     sections: [
       {
         heading: "What is the difference between a Mac and a Windows laptop?",
@@ -755,7 +755,7 @@ export const guides: Guide[] = [
       {
         heading: "Mac vs Windows laptop: price in Canada",
         body: [
-          "The cheapest current MacBook we test, the [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4), lists at $1,399, the [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4) at $1,699 and the [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) at $2,799, with Best Buy often a little lower. Windows starts much lower: the [Acer Swift Go 14](/laptop/reviews/acer/swift-go-14-2025) is a strong all-rounder at $949 and the [Acer Aspire 5](/laptop/reviews/acer/aspire-5-15-2025) costs $749.",
+          "Checked December 4, 2026: the [MacBook Air 13 (M5)](/laptop/reviews/apple/macbook-air-13-m5) starts at $1,799 at Apple Canada. At time of testing (June 2026) the [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) listed at $1,399, the [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4) at $1,699 and the [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) at $2,799, with Best Buy often a little lower. Windows started much lower at time of testing: the [Acer Swift Go 14](/laptop/reviews/acer/swift-go-14-2025) is a strong all-rounder ($949 then) and the [Acer Aspire 5](/laptop/reviews/acer/aspire-5-15-2025) was $749.",
           "Apple's RAM and storage cannot be upgraded later and Apple charges a lot for higher configurations, so buy the size you need up front. Students and teachers can save with Apple's education pricing in Canada, and back-to-school promotions often add extras. See the [best laptops under $1,000](/laptop/reviews/best/under-1000) if budget comes first.",
         ],
       },
@@ -895,7 +895,7 @@ export const guides: Guide[] = [
       {
         heading: "Which should you buy?",
         body: [
-          "Pick the use case and budget first, then compare the best tested model from each brand: the [best Lenovo laptops](/laptop/reviews/best/lenovo), [best Dell laptops](/laptop/reviews/best/dell), [best HP laptops](/laptop/reviews/best/hp) and [best ASUS laptops](/laptop/reviews/best/asus). For a full overview of every brand, see our [laptop brands guide](/laptop/brands). Not sure about Windows at all? Read [Mac vs Windows laptop](/laptop/learn/mac-vs-windows-laptop) and [Chromebook vs Windows laptop](/laptop/learn/chromebook-vs-windows-laptop). Down to two models from different brands? See [how to compare laptops side by side](/laptop/learn/how-to-compare-laptops).",
+          "Pick the use case and budget first, then compare the best tested model from each brand: the [best Lenovo laptops](/laptop/reviews/best/lenovo), [best Dell laptops](/laptop/reviews/dell), [best HP laptops](/laptop/reviews/best/hp) and [best ASUS laptops](/laptop/reviews/best/asus). For a full overview of every brand, see our [laptop brands guide](/laptop/brands). Not sure about Windows at all? Read [Mac vs Windows laptop](/laptop/learn/mac-vs-windows-laptop) and [Chromebook vs Windows laptop](/laptop/learn/chromebook-vs-windows-laptop). Down to two models from different brands? See [how to compare laptops side by side](/laptop/learn/how-to-compare-laptops).",
         ],
       },
     ],
@@ -2002,7 +2002,7 @@ export const guides: Guide[] = [
       {
         heading: "Should you buy an i5 Dell laptop?",
         body: [
-          "Dell sells Core i5 and Core Ultra 5 versions of most of its everyday and business laptops, and for school, home and office use an i5 configuration is usually the right value choice. Spend the difference on 16 GB of RAM and a 512 GB SSD rather than an i7 with 8 GB: RAM and storage are often soldered and cannot be upgraded later. If you are choosing between brands, see [Dell vs HP vs Lenovo](/laptop/learn/dell-vs-hp-vs-lenovo-laptops) and the [best Dell laptops](/laptop/reviews/best/dell).",
+          "Dell sells Core i5 and Core Ultra 5 versions of most of its everyday and business laptops, and for school, home and office use an i5 configuration is usually the right value choice. Spend the difference on 16 GB of RAM and a 512 GB SSD rather than an i7 with 8 GB: RAM and storage are often soldered and cannot be upgraded later. If you are choosing between brands, see [Dell vs HP vs Lenovo](/laptop/learn/dell-vs-hp-vs-lenovo-laptops) and the [best Dell laptops](/laptop/reviews/dell).",
         ],
       },
       {

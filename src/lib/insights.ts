@@ -1,6 +1,7 @@
 import type { Laptop } from "./types";
 import { bestCategories } from "@/data/categories";
 import { formatCAD, lowestPrice } from "./scoring";
+import { hasCurrentPrice, priceText, RECORDED_LABEL } from "./price";
 import { laptops as testedLaptops } from "@/data/laptops";
 
 // Derive which "Best" rankings a laptop qualifies for, so reviews and
@@ -151,7 +152,7 @@ export function reviewQuickAnswer(l: Laptop): string {
   const strength = best && best.rank <= 5 ? ` It ranks ${ordinalRank(best)} laptops tested for ${best.label}.` : "";
   return (
     `The ${name(l)} scores ${l.overall.toFixed(1)}/10 in our Canadian testing: ${l.test.batteryWebHours} hours of web-browsing battery life, ` +
-    `${l.weightKg} kg, ${l.test.gamingFps1080pHigh} FPS average at 1080p, from ${formatCAD(lowestPrice(l))} CAD.${strength} Best for ${lowerFirst(l.bestFor)}.`
+    `${l.weightKg} kg, ${l.test.gamingFps1080pHigh} FPS average at 1080p; price ${priceText(l)}.${strength} Best for ${lowerFirst(l.bestFor)}.`
   );
 }
 
@@ -166,7 +167,7 @@ export function reviewFaq(l: Laptop): { q: string; a: string }[] {
         ? "That is playable at 1080p high, but demanding games need lower settings."
         : "That is enough for light and older games only; it is not a gaming laptop.";
   const faq: { q: string; a: string }[] = [
-    { q: `Is the ${name(l)} worth it?`, a: `${l.verdict.split(". ")[0].replace(/\.$/, "")}. It scores ${l.overall.toFixed(1)}/10 and sells from ${formatCAD(lowestPrice(l))} CAD.` },
+    { q: `Is the ${name(l)} worth it?`, a: `${l.verdict.split(". ")[0].replace(/\.$/, "")}. It scores ${l.overall.toFixed(1)}/10; price ${priceText(l)}.` },
     {
       q: `How long does the ${m} battery last?`,
       a: `The ${m} lasted ${l.test.batteryWebHours} hours in our web-browsing test and ${l.test.batteryVideoHours} hours of video playback, ranking ${ordinalRank(bat)} laptops tested for battery life. It charges to 80% in ${l.test.chargeTo80Minutes} minutes.`,
@@ -177,7 +178,9 @@ export function reviewFaq(l: Laptop): { q: string; a: string }[] {
     },
     {
       q: `How much does the ${m} cost in Canada?`,
-      a: `The ${m} currently starts around ${formatCAD(lowestPrice(l))} CAD${l.retailers.length ? ` at ${l.retailers.slice().sort((x, y) => x.price - y.price)[0].name}` : ""}, against an MSRP of ${formatCAD(l.msrp)}.`,
+      a: hasCurrentPrice(l)
+        ? `The ${m} sells for ${priceText(l)}, against an MSRP of ${formatCAD(l.msrp)}.`
+        : `When we tested it, the ${m} started around ${formatCAD(lowestPrice(l))} CAD${l.retailers.length ? ` at ${l.retailers.slice().sort((x, y) => x.price - y.price)[0].name}` : ""} (${RECORDED_LABEL.replace(/^at time of testing \(|\)$/g, "")}), against an MSRP of ${formatCAD(l.msrp)}. Check the retailer for today's price.`,
     },
     {
       q: `Can you upgrade the RAM in the ${m}?`,

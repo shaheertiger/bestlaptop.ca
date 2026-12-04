@@ -138,7 +138,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   student: {
-    seoTitle: "Best Laptops for Students in Canada (2026): Tested Picks from $449",
+    seoTitle: "Best Laptops for Students in Canada (2026): Tested Picks",
     metric: metrics.battery,
     sort: (a, b) => b.useCases.school - a.useCases.school,
     related: ["college", "high-school-students", "engineering-students", "it-students", "budget", "chromebook", "macbook", "long-battery-life", "lightweight"],
@@ -514,7 +514,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   "home-use": {
-    seoTitle: "Best Laptops for Home Use in Canada (2026): Tested Picks from $449 CAD",
+    seoTitle: "Best Laptops for Home Use in Canada (2026): Tested Picks",
     metric: metrics.value,
     sort: (a, b) => b.overall + b.scores.value - (a.overall + a.scores.value),
     related: ["seniors", "budget", "under-1000", "watching-movies", "15-inch", "chromebook", "touchscreen", "student"],
@@ -667,7 +667,7 @@ export const categoryContent: Record<string, Content> = {
   },
   "under-1000": {
     updated: DEC_2026,
-    seoTitle: "Best Laptops Under $1,000 in Canada (2026): Tested Picks from $449 CAD",
+    seoTitle: "Best Laptops Under $1,000 in Canada (2026): Tested Picks",
     metric: metrics.value,
     rankedBy: "overall test score: the best laptop you can buy for $1,000 or less",
     related: ["under-500", "under-800", "under-1500", "budget", "student", "home-use"],
@@ -712,7 +712,7 @@ export const categoryContent: Record<string, Content> = {
     ],
   },
   "under-800": {
-    seoTitle: "Best Laptops Under $800 in Canada (2026): Tested Picks from $449",
+    seoTitle: "Best Laptops Under $800 in Canada (2026): Tested Picks",
     metric: { label: "Price (CAD)", value: (l: Laptop) => cad(price(l)) },
     rankedBy: "overall test score: the best laptop you can buy for $800 or less",
     related: ["under-500", "under-1000", "budget", "student", "chromebook", "home-use"],
@@ -760,7 +760,7 @@ export const categoryContent: Record<string, Content> = {
     faq: [
       { q: "Is $800 enough for a good laptop in Canada?", a: "Yes for everyday use. $800 CAD buys a Windows laptop with 16 GB RAM and a 512 GB SSD, like the $749 Acer Aspire 5, or a Chromebook with 12 to 16 hours of battery life for under $500." },
       { q: "What is the best laptop under $800 for students?", a: "The Acer Aspire 5 ($749) if your program needs Windows software, or the Acer Chromebook Plus 514 ($449) if your school runs on Google Classroom or web apps. It lasted 16.2 hours in our battery test." },
-      { q: "Can you buy a MacBook for under $800 in Canada?", a: "Not new. The MacBook Air 13 (M4) was $1,399 at Canadian retailers in our last price check. Certified refurbished older MacBook Air models sometimes sell for under $800." },
+      { q: "Can you buy a MacBook for under $800 in Canada?", a: "Not new. The MacBook Air 13 (M4) was $1,399 at Canadian retailers when we tested it (June 2026); Apple Canada now sells the M5 model from $1,799 (checked December 4, 2026). Certified refurbished older MacBook Air models sometimes sell for under $800." },
       { q: "Is the Acer Aspire 5 a good laptop?", a: "It is a good value laptop. It scored 9.0/10 for value with 16 GB RAM, upgradeable storage and plenty of ports, but its dim screen, 1.75 kg weight and 9.4-hour battery life are the trade-offs." },
     ],
   },
@@ -878,7 +878,7 @@ export const categoryContent: Record<string, Content> = {
   // ---- Use-case expansion (Semrush CA, Nov 2026) ----
 
   "it-students": {
-    seoTitle: "Best Laptops for IT Students in Canada (2026): Tested Picks from $749",
+    seoTitle: "Best Laptops for IT Students in Canada (2026): Tested Picks",
     metric: metrics.ram,
     sort: (a, b) => b.useCases.programming - a.useCases.programming || b.useCases.value - a.useCases.value,
     related: ["programming", "linux", "engineering-students", "student", "college"],
@@ -1334,7 +1334,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   "high-school-students": {
-    seoTitle: "Best Laptops for High School Students in Canada (2026): From $449",
+    seoTitle: "Best Laptops for High School Students in Canada (2026): Tested Picks",
     metric: metrics.battery,
     sort: (a, b) => b.useCases.school + b.scores.value - (a.useCases.school + a.scores.value) || a.currentPrice - b.currentPrice,
     related: ["student", "chromebook", "under-500", "under-1000", "budget", "teachers"],
@@ -1378,7 +1378,7 @@ export const categoryContent: Record<string, Content> = {
   },
 
   teachers: {
-    seoTitle: "Best Laptops for Teachers in Canada (2026): Tested Picks from $499",
+    seoTitle: "Best Laptops for Teachers in Canada (2026): Tested Picks",
     metric: metrics.battery,
     sort: (a, b) => b.overall + b.scores.value - (a.overall + a.scores.value),
     related: ["high-school-students", "2-in-1", "touchscreen", "business", "working-from-home", "long-battery-life"],

@@ -14,7 +14,8 @@ import { comparisons, comparisonLaptops } from "@/data/comparisons";
 import { DEFAULT_WEIGHTS, WEIGHT_LABELS, formatCAD, lowestPrice } from "@/lib/scoring";
 import { laptopRankings, reviewQuickAnswer, reviewFaq, metricRank, ordinalRank, reviewMistakes, reviewSkipReasons } from "@/lib/insights";
 import { comparisons as allComparisons } from "@/data/comparisons";
-import { SITE, PRICES_CHECKED, longDate } from "@/lib/site";
+import { SITE, longDate, monthYearOf, PRICES_RECORDED } from "@/lib/site";
+import { displayPrice, hasCurrentPrice, priceCell, priceText, PRICE_TABLE_NOTE } from "@/lib/price";
 import { getReviewBoost } from "@/data/reviewBoosts";
 import { boostTitle, boostLede, keySpecs, rivalRows, rivalSummary, boostFaq } from "@/lib/reviewBoost";
 import type { CategoryScores, UseCaseScores } from "@/lib/types";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const title = boost ? boostTitle(l, boost) : `${l.brand} ${l.model} Review: ${l.overall.toFixed(1)}/10, Tested in Canada`;
   const description = boost
     ? boostLede(l).join(" ")
-    : `${l.metaDescription} Score ${l.overall.toFixed(1)}/10 · ${l.test.batteryWebHours} h battery · from ${formatCAD(lowestPrice(l))} CAD.`;
+    : `${l.metaDescription} Score ${l.overall.toFixed(1)}/10 · ${l.test.batteryWebHours} h battery · ${priceText(l)}.`;
   return {
     // Boosted titles end in the CAD price; drop the site-name suffix so it is less likely to be truncated.
     title: boost ? { absolute: title } : title,
@@ -79,14 +80,20 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
     brand: { "@type": "Brand", name: l.brand },
     category: "Laptop",
     ...(amazonImage(l.id) ? { image: amazonImage(l.id) } : {}),
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "CAD",
-      lowPrice: lowestPrice(l),
-      highPrice: l.msrp,
-      offerCount: l.retailers.length,
-      availability: "https://schema.org/InStock",
-    },
+    // Offer only for a price verified this week. Prices recorded at testing time are not
+    // current, so they are left out of structured data rather than shown as live offers.
+    ...(l.priceCheck && hasCurrentPrice(l)
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "CAD",
+            price: l.priceCheck.price,
+            url: l.priceCheck.url,
+            seller: { "@type": "Organization", name: l.priceCheck.retailer },
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
     review: {
       "@type": "Review",
       name: `${l.brand} ${l.model} Review`,
@@ -106,7 +113,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
     ...reviewFaq(l),
     {
       q: `Where can I buy the ${l.brand} ${l.model} in Canada?`,
-      a: `We last recorded it at ${l.retailers.filter((r) => !r.name.startsWith("Amazon")).map((r) => `${r.name} (${formatCAD(r.price)}${r.inStock ? "" : ", out of stock"})`).join(", ")}. It is also available through Amazon. Prices change often, so check the current listing before you buy.`,
+      a: `When we tested it (${monthYearOf(PRICES_RECORDED)}) we recorded it at ${l.retailers.filter((r) => !r.name.startsWith("Amazon")).map((r) => `${r.name} (${formatCAD(r.price)}${r.inStock ? "" : ", out of stock"})`).join(", ")}. It is also available through Amazon. We have not re-checked these prices since, so check the current listing before you buy.`,
     },
     {
       q: `Is the ${l.model} good for students?`,
@@ -200,7 +207,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
                   <div><dt className="text-ink-400">Best for</dt><dd className="font-medium">{l.bestFor}</dd></div>
                   <div><dt className="text-ink-400">Not ideal for</dt><dd className="font-medium">{l.notIdealFor}</dd></div>
                   <div><dt className="text-ink-400">Tested config</dt><dd className="font-medium">{l.cpu}, {l.ram}GB, {l.storage}GB</dd></div>
-                  <div><dt className="text-ink-400">Current price</dt><dd className="font-medium">{formatCAD(lowestPrice(l))}</dd></div>
+                  <div><dt className="text-ink-400">{hasCurrentPrice(l) ? "Price" : "Price at testing"}</dt><dd className="font-medium">{priceCell(l)}</dd></div>
                   <div><dt className="text-ink-400">MSRP</dt><dd className="font-medium">{formatCAD(l.msrp)}</dd></div>
                   <div><dt className="text-ink-400">Warranty</dt><dd className="font-medium">{l.warranty}</dd></div>
                 </dl>
@@ -277,7 +284,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2 text-xs text-ink-500">Bold = better result in our tests. Prices in CAD, checked {longDate(PRICES_CHECKED)}.</p>
+                <p className="mt-2 text-xs text-ink-500">Bold = better result in our tests. Prices: {PRICE_TABLE_NOTE}</p>
                 {rivalSlug && <p className="mt-3"><Link href={`/laptop/compare/${rivalSlug}`} className="link font-semibold">Full {boost.queryName} vs {boost.rivalQueryName} comparison</Link></p>}
               </section>
             )}
@@ -353,10 +360,14 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
             </SectionCard>
 
             <SectionCard id="pricing" title={boost ? `How much does the ${m} cost in Canada, and what warranty does it have?` : `How much does the ${m} cost in Canada?`}>
-              <p>The {m} currently sells for around {formatCAD(lowestPrice(l))} CAD in Canada, against an MSRP of {formatCAD(l.msrp)}{l.msrp > lowestPrice(l) ? ` (${Math.round(((l.msrp - lowestPrice(l)) / l.msrp) * 100)}% off)` : ""}. {l.scores.value < 7 ? "It makes the most sense when discounted." : `At ${formatCAD(lowestPrice(l))} it earns a value score of ${l.scores.value.toFixed(1)}.`}</p>
+              <p>{hasCurrentPrice(l)
+                ? <>The {m} sells for {priceText(l)}, against an MSRP of {formatCAD(l.msrp)}.</>
+                : <>When we tested it, the {m} sold for about {formatCAD(lowestPrice(l))} CAD in Canada ({monthYearOf(PRICES_RECORDED)}), against an MSRP of {formatCAD(l.msrp)}. We have not re-checked the price since, so check the retailer for today&apos;s price.</>}
+                {" "}{l.scores.value < 7 ? "It makes the most sense when discounted." : `It earned a value score of ${l.scores.value.toFixed(1)} at its testing-time price.`}</p>
               {boost && (
                 <>
-                  <p>Prices checked {longDate(PRICES_CHECKED)}: {l.retailers.map((r) => `${r.name} ${formatCAD(r.price)}${r.inStock ? "" : " (out of stock)"}`).join(" · ")}.</p>
+                  {l.priceCheck && hasCurrentPrice(l) && <p>Checked {longDate(l.priceCheck.date)}: <a href={l.priceCheck.url} className="link" rel="nofollow noopener" target="_blank">{l.priceCheck.retailer}</a> {formatCAD(l.priceCheck.price)} CAD{l.priceCheck.note ? ` (${l.priceCheck.note})` : ""}.</p>}
+                  <p>Recorded at time of testing ({monthYearOf(PRICES_RECORDED)}): {l.retailers.filter((r) => !r.name.startsWith("Amazon") && !(l.priceCheck && hasCurrentPrice(l) && r.name === l.priceCheck.retailer)).map((r) => `${r.name} ${formatCAD(r.price)}${r.inStock ? "" : " (out of stock)"}`).join(" · ")}.</p>
                   <p><span className="font-semibold">Warranty in Canada:</span> {l.warranty} from {l.brand}. Retailers such as Best Buy Canada sell their own protection plans separately; compare the cost with {l.brand}&apos;s extended coverage before adding one.</p>
                 </>
               )}
@@ -377,7 +388,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
                       <td className="p-3"><ScoreBadge score={l.overall} /></td>
                       <td className="p-3">{l.test.batteryWebHours} h</td>
                       <td className="p-3">{l.weightKg} kg</td>
-                      <td className="p-3">{formatCAD(lowestPrice(l))}</td>
+                      <td className="p-3">{priceCell(l)}</td>
                       <td className="p-3 text-ink-400">—</td>
                     </tr>
                     {related.map((r) => {
@@ -388,7 +399,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
                           <td className="p-3"><ScoreBadge score={r.overall} /></td>
                           <td className="p-3">{r.test.batteryWebHours} h</td>
                           <td className="p-3">{r.weightKg} kg</td>
-                          <td className="p-3">{formatCAD(lowestPrice(r))}</td>
+                          <td className="p-3">{priceCell(r)}</td>
                           <td className="p-3">{vs ? <Link href={`/laptop/compare/${vs.slug}`} className="link">{m} vs {r.model}</Link> : "—"}</td>
                         </tr>
                       );
@@ -502,7 +513,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur lg:hidden">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">{l.brand} {l.model}</p>
-          <p className="text-xs text-ink-500">{l.overall.toFixed(1)}/10 · from {formatCAD(lowestPrice(l))}</p>
+          <p className="text-xs text-ink-500">{l.overall.toFixed(1)}/10 · {priceCell(l)}</p>
         </div>
         <a href={laptopAmazonLink(l)} target="_blank" rel="sponsored nofollow noopener" className="shrink-0 rounded-lg bg-[#FF9900] px-4 py-2.5 text-sm font-extrabold text-ink-900">Check price</a>
       </div>

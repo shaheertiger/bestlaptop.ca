@@ -1,33 +1,32 @@
 import type { Laptop } from "./types";
-import { formatCAD, lowestPrice } from "./scoring";
-import { PRICES_CHECKED, longDate } from "./site";
+import { formatCAD } from "./scoring";
+import { displayPrice, hasCurrentPrice, priceCell, priceText, RECORDED_LABEL } from "./price";
 import type { ReviewBoost } from "@/data/reviewBoosts";
 
 // Copy for reviews in striking distance. Every number comes from laptops.ts
-// (our test data) and every price carries the date it was checked.
+// (our test data). Prices go through src/lib/price.ts: a price appears in a title
+// only when it was checked this week; otherwise it is labelled "at time of testing".
 
 const name = (l: Laptop) => `${l.brand} ${l.model}`;
 
-/** Cheapest in-stock Canadian retailer (falls back to the first listed). */
+/** Cheapest in-stock Canadian retailer, excluding Amazon (Amazon prices may only be shown live from its API). */
 export function cheapestRetailer(l: Laptop) {
-  const stocked = l.retailers.filter((r) => r.inStock);
+  const stocked = l.retailers.filter((r) => r.inStock && !r.name.startsWith("Amazon"));
   const pool = stocked.length ? stocked : l.retailers;
   return pool.slice().sort((a, b) => a.price - b.price)[0];
 }
 
 export function boostTitle(l: Laptop, b: ReviewBoost, kind: "review" | "test-results" = "review"): string {
   const label = kind === "review" ? "Review" : "Test Results";
-  return `${name(l)} ${label} (Canada): ${b.verdict}, ${formatCAD(lowestPrice(l))}`;
+  return `${name(l)} ${label} (Canada): ${b.verdict}${hasCurrentPrice(l) ? `, ${formatCAD(displayPrice(l))}` : ""}`;
 }
 
-/** First two sentences: the verdict and who should buy it, then the CAD price, where, and when checked. */
+/** First two sentences: the verdict and who should buy it, then the CAD price, where, and when. */
 export function boostLede(l: Laptop): [string, string] {
   const first = l.verdict.split(/(?<=\.)\s/)[0];
   const r = cheapestRetailer(l);
-  const second =
-    `It scored ${l.overall.toFixed(1)}/10 in our testing and costs ${formatCAD(lowestPrice(l))} CAD` +
-    (r ? ` at ${r.name}` : "") +
-    ` (price checked ${longDate(PRICES_CHECKED)}); best for ${l.bestFor.toLowerCase()}.`;
+  const where = hasCurrentPrice(l) ? priceText(l) : `${formatCAD(displayPrice(l))} CAD${r ? ` at ${r.name}` : ""} ${RECORDED_LABEL}`;
+  const second = `It scored ${l.overall.toFixed(1)}/10 in our testing and is best for ${l.bestFor.toLowerCase()}; price: ${where}.`;
   return [first, second];
 }
 
@@ -45,7 +44,7 @@ export function keySpecs(l: Laptop): [string, string][] {
     ["Wireless", `${l.wifi}, Bluetooth ${l.bluetooth}`],
     ["Operating system", l.os],
     ["Warranty", l.warranty],
-    ["Price (CAD)", `${formatCAD(lowestPrice(l))} (MSRP ${formatCAD(l.msrp)}), checked ${longDate(PRICES_CHECKED)}`],
+    ["Price (CAD)", `${priceText(l)}; MSRP ${formatCAD(l.msrp)}`],
   ];
 }
 
@@ -54,7 +53,7 @@ export function rivalRows(l: Laptop, r: Laptop): { label: string; a: string; b: 
   const cmp = (x: number, y: number, higher = true): "a" | "b" | "tie" => (x === y ? "tie" : (x > y) === higher ? "a" : "b");
   return [
     { label: "Overall score", a: `${l.overall.toFixed(1)}/10`, b: `${r.overall.toFixed(1)}/10`, win: cmp(l.overall, r.overall) },
-    { label: "Price (CAD)", a: formatCAD(lowestPrice(l)), b: formatCAD(lowestPrice(r)), win: cmp(lowestPrice(l), lowestPrice(r), false) },
+    { label: "Price (CAD)", a: priceCell(l), b: priceCell(r), win: cmp(displayPrice(l), displayPrice(r), false) },
     { label: "Battery (web)", a: `${l.test.batteryWebHours} h`, b: `${r.test.batteryWebHours} h`, win: cmp(l.test.batteryWebHours, r.test.batteryWebHours) },
     { label: "Weight", a: `${l.weightKg} kg`, b: `${r.weightKg} kg`, win: cmp(l.weightKg, r.weightKg, false) },
     { label: "Geekbench multi-core", a: l.test.geekbenchMulti.toLocaleString("en-CA"), b: r.test.geekbenchMulti.toLocaleString("en-CA"), win: cmp(l.test.geekbenchMulti, r.test.geekbenchMulti) },
@@ -66,10 +65,11 @@ export function rivalRows(l: Laptop, r: Laptop): { label: string; a: string; b: 
 }
 
 export function rivalSummary(l: Laptop, r: Laptop, b: ReviewBoost): string {
-  const lp = lowestPrice(l), rp = lowestPrice(r);
+  const lp = displayPrice(l), rp = displayPrice(r);
+  const when = hasCurrentPrice(l) && hasCurrentPrice(r) ? "at current prices" : RECORDED_LABEL;
   const better = l.overall === r.overall ? null : l.overall > r.overall ? l : r;
   const priceLine =
-    lp === rp ? `Both cost ${formatCAD(lp)} CAD.` : `The ${lp < rp ? b.queryName : b.rivalQueryName} is ${formatCAD(Math.abs(lp - rp))} cheaper (prices checked ${longDate(PRICES_CHECKED)}).`;
+    lp === rp ? `Both cost ${formatCAD(lp)} CAD ${when}.` : `The ${lp < rp ? b.queryName : b.rivalQueryName} was ${formatCAD(Math.abs(lp - rp))} cheaper ${when}.`;
   const scoreLine = better
     ? `The ${better.id === l.id ? b.queryName : b.rivalQueryName} scores higher overall (${better.overall.toFixed(1)} vs ${(better.id === l.id ? r : l).overall.toFixed(1)}).`
     : `They tie at ${l.overall.toFixed(1)}/10 overall.`;
@@ -81,17 +81,18 @@ export function rivalSummary(l: Laptop, r: Laptop, b: ReviewBoost): string {
 export function boostFaq(l: Laptop, r: Laptop, b: ReviewBoost): { q: string; a: string }[] {
   const q = b.queryName;
   const ret = cheapestRetailer(l);
-  const checked = longDate(PRICES_CHECKED);
-  const others = l.retailers.filter((x) => x !== ret).map((x) => `${x.name} (${formatCAD(x.price)}${x.inStock ? "" : ", out of stock"})`);
+  const others = l.retailers.filter((x) => x !== ret && !x.name.startsWith("Amazon")).map((x) => `${x.name} (${formatCAD(x.price)}${x.inStock ? "" : ", out of stock"})`);
   const gaming = l.gpuType === "Discrete";
   return [
     {
       q: `Is the ${q} worth it?`,
-      a: `${l.verdict.split(/(?<=\.)\s/)[0]} It scored ${l.overall.toFixed(1)}/10 in our testing and costs ${formatCAD(lowestPrice(l))} CAD (checked ${checked}). Skip it if: ${l.whoShouldSkip}`,
+      a: `${l.verdict.split(/(?<=\.)\s/)[0]} It scored ${l.overall.toFixed(1)}/10 in our testing; price: ${priceText(l)}. Skip it if: ${l.whoShouldSkip}`,
     },
     {
       q: `How much is the ${q} in Canada?`,
-      a: `The lowest price we recorded is ${formatCAD(lowestPrice(l))} CAD${ret ? ` at ${ret.name}` : ""}, against an MSRP of ${formatCAD(l.msrp)} (prices checked ${checked}).${others.length ? ` Other Canadian retailers: ${others.join(", ")}.` : ""} Prices change often, so check the retailer before you buy.`,
+      a: hasCurrentPrice(l)
+        ? `${priceText(l)}, against an MSRP of ${formatCAD(l.msrp)}. Prices change often, so check the retailer before you buy.`
+        : `We recorded it from ${formatCAD(displayPrice(l))} CAD${ret ? ` at ${ret.name}` : ""} ${RECORDED_LABEL}, against an MSRP of ${formatCAD(l.msrp)}.${others.length ? ` Other Canadian retailers then: ${others.join(", ")}.` : ""} We have not re-checked these prices since, so check the retailer for today's price.`,
     },
     {
       q: `${q} vs ${b.rivalQueryName}: which is better?`,
