@@ -214,7 +214,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
       <Breadcrumbs items={[{ label: "Laptops", href: "/laptop" }, { label: "Brands", href: "/laptop/brands" }, { label: b.name }]} />
       <div className="container-site pb-12">
         <header className="mb-6">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">{bestHub ? `Best ${b.name} Laptops in Canada (2026)` : cfg?.mode === "single" ? cfg.title.split(":")[0] : `${b.name} Laptops in Canada`}</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{bestHub ? `Best ${b.name} Laptops in Canada (2026)` : cfg?.mode === "single" ? cfg.title.split(":")[0] : `${b.name} Laptops in Canada${b.updated?.startsWith("2026") ? " (2026)" : ""}`}</h1>
           {b.lede && <p className="mt-4 max-w-3xl text-lg text-ink-900">{fillLede(b.lede)}</p>}
           {single && (
             <>

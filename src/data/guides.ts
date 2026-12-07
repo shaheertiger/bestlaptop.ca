@@ -204,7 +204,7 @@ export const guides: Guide[] = [
   {
     slug: "best-time-to-buy-a-laptop-in-canada",
     title: "Best Time to Buy a Laptop in Canada (2026): Boxing Day Dates & Month-by-Month",
-    h1: "When Is the Best Time to Buy a Laptop in Canada?",
+    h1: "When Is the Best Time to Buy a Laptop in Canada in 2026?",
     excerpt: "The best months and sales events to buy a laptop in Canada: Boxing Day 2026 dates, Black Friday vs Boxing Day, a month-by-month calendar, and when to wait.",
     category: "Buying advice",
     updated: "2026-12-04",

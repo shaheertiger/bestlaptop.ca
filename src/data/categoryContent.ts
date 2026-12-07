@@ -1,5 +1,6 @@
 import type { BestCategory, Laptop } from "@/lib/types";
 import { laptops } from "./laptops";
+import { hasCurrentPrice, priceText } from "@/lib/price";
 
 // Per-list SEO content layered onto `bestCategories`.
 //
@@ -16,6 +17,16 @@ type Content = Partial<Pick<BestCategory, "seoTitle" | "sort" | "metric" | "sect
 
 // Lists reworked on this date (GSC Nov 27–Dec 3, 2026: already clicking, positions 11–28).
 const DEC_2026 = "2026-12-04";
+// Head-term pages ("best laptop 2026", "best laptop for home use") re-reviewed Dec 7, 2026.
+const DEC_7_2026 = "2026-12-07";
+
+// Quick answer that leads with the year. A price appears only if it was checked on a
+// retailer site this week (see src/lib/price.ts); otherwise the sentence carries no price.
+const yearLead = (phrase: string) => (picks: Laptop[]) => {
+  const top = picks[0];
+  return `The best ${phrase} for 2026 is the ${top.brand} ${top.model}, which scored ${top.overall.toFixed(1)}/10 in our tests` +
+    (hasCurrentPrice(top) ? ` and costs ${priceText(top)}.` : ".");
+};
 
 const byOverall = (a: Laptop, b: Laptop) => b.overall - a.overall;
 const fpsPerDollar = (l: Laptop) => l.test.gamingFps1080pHigh / l.currentPrice;
@@ -91,8 +102,10 @@ export const metrics = {
 export const categoryContent: Record<string, Content> = {
   laptop: {
     // "best laptops 2026" / "best laptop 2026" are the site's largest queries
-    // (1,000+ impressions a month at position ~11): lead with the exact phrase.
-    seoTitle: `Best Laptops 2026 (Canada): ${laptops.filter((l) => l.status === "published").length} Tested & Ranked by Our Lab`,
+    // (1,000+ impressions a month at position ~11): year in the title and in the first sentence.
+    updated: DEC_7_2026,
+    seoTitle: `Best Laptops in Canada (2026): ${laptops.filter((l) => l.status === "published").length} Tested & Ranked by Our Lab`,
+    quickAnswer: yearLead("laptop in Canada"),
     metric: metrics.battery,
     related: ["budget", "student", "gaming", "business", "macbook", "windows", "under-1000", "long-battery-life"],
     sections: [
@@ -100,7 +113,7 @@ export const categoryContent: Record<string, Content> = {
         heading: "What are the best laptops of 2026?",
         body: [
           "Ranked by our overall test score, the best laptops of 2026 are the [MacBook Pro 14 (M4 Pro)](/laptop/reviews/apple/macbook-pro-14-m4-pro) at 9.0/10, the [MacBook Air 13 (M5)](/laptop/reviews/apple/macbook-air-13-m5) at 8.6, and the [MacBook Air 15 (M4)](/laptop/reviews/apple/macbook-air-15-m4), [MacBook Air 13 (M4)](/laptop/reviews/apple/macbook-air-13-m4) and [ASUS Zenbook A14 (2026)](/laptop/reviews/asus/zenbook-a14-2026) at 8.5. The Zenbook A14 is the best Windows laptop on the list: it weighs 0.98 kg and lasted 21 hours in our web battery test, the longest of any laptop we have tested.",
-          "The best value is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025): 8.1/10 for $949 CAD, with a 2880 × 1800 OLED screen and 13.8 hours of battery life.",
+          "The best value is the [Acer Swift Go 14 (2025)](/laptop/reviews/acer/swift-go-14-2025): 8.1/10 for $949 CAD at time of testing (June 2026), with a 2880 × 1800 OLED screen and 13.8 hours of battery life.",
         ],
       },
       {
@@ -514,7 +527,9 @@ export const categoryContent: Record<string, Content> = {
   },
 
   "home-use": {
+    updated: DEC_7_2026,
     seoTitle: "Best Laptops for Home Use in Canada (2026): Tested Picks",
+    quickAnswer: yearLead("laptop for home use in Canada"),
     metric: metrics.value,
     sort: (a, b) => b.overall + b.scores.value - (a.overall + a.scores.value),
     related: ["seniors", "budget", "under-1000", "watching-movies", "15-inch", "chromebook", "touchscreen", "student"],
