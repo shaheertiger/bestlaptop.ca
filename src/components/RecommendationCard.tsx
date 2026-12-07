@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Laptop } from "@/lib/types";
 import { laptopHref } from "@/data/laptops";
-import { formatCAD, lowestPrice } from "@/lib/scoring";
+import { priceCell } from "@/lib/price";
 import { ProductImage } from "./ProductImage";
 import { ScoreCircle } from "./Score";
 import { AmazonButton } from "./AmazonButton";
@@ -36,7 +36,7 @@ export function RecommendationCard({ laptop, role, id, why }: { laptop: Laptop; 
           <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-ink-600 sm:grid-cols-3">
             <div><dt className="text-ink-400">Best for</dt><dd className="font-medium">{laptop.bestFor}</dd></div>
             <div><dt className="text-ink-400">Tested config</dt><dd className="font-medium">{laptop.cpu.split(" ").slice(0, 3).join(" ")}, {laptop.ram}GB</dd></div>
-            <div><dt className="text-ink-400">Price (CAD)</dt><dd className="font-medium">{formatCAD(lowestPrice(laptop))}</dd></div>
+            <div><dt className="text-ink-400">Price (CAD)</dt><dd className="font-medium">{priceCell(laptop)}</dd></div>
           </dl>
           {why ? (
             <p className="mt-3 text-sm text-ink-700">{why} {laptop.verdict.split(". ")[0].replace(/\.$/, "")}.</p>

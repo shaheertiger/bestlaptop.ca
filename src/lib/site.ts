@@ -3,10 +3,13 @@
 // so every signal agrees.
 export const CONTENT_UPDATED = "2026-11-11";
 
-// Date the CAD retailer prices in src/data/laptops.ts were last checked. Shown
-// next to every price on pages that print "checked {date}". Bump it only after
-// re-checking the retailer prices, never as a routine date refresh.
-export const PRICES_CHECKED = "2026-06-14";
+// Date the CAD retailer prices in src/data/laptops.ts were recorded (at testing time).
+// These are NOT current prices: copy must call them "at time of testing (June 2026)".
+// A price counts as current only when the laptop has a `priceCheck` (see src/lib/price.ts).
+export const PRICES_RECORDED = "2026-06-14";
+
+// A price check older than this many days is treated as not current (no price in titles).
+export const PRICE_CHECK_MAX_AGE_DAYS = 7;
 
 /** "2026-06-14" -> "June 14, 2026" (en-CA, timezone-safe). */
 export function longDate(iso: string): string {

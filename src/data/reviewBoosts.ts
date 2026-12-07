@@ -29,8 +29,9 @@ export const reviewBoosts: Record<string, ReviewBoost> = {
   "lg-gram-pro-16-2025": { verdict: "Lightest 16-Inch We've Tested", rival: "apple-macbook-air-15-m4", queryName: "LG gram Pro 16", rivalQueryName: "MacBook Air 15" },
   // test-results page #9.2 — 9.0/10 is the highest overall score in our data
   "apple-macbook-pro-14-m4-pro": { verdict: "Our Top-Scoring Laptop", rival: "apple-macbook-air-15-m4", queryName: "MacBook Pro 14 M4 Pro", rivalQueryName: "MacBook Air 15 M4", testResultsTitle: true },
-  // #9.8, "acer swift go 14" #10.9 — highest overall score of any laptop under $1,000 we tested
-  "acer-swift-go-14-2025": { verdict: "Best Score Under $1,000", rival: "asus-zenbook-14-oled-2025", queryName: "Acer Swift Go 14", rivalQueryName: "ASUS Zenbook 14 OLED" },
+  // #9.8, "acer swift go 14" #10.9 — highest value sub-score (8.8) of the laptops we tested.
+  // No price in the verdict: prices are from testing time (June 2026), not current.
+  "acer-swift-go-14-2025": { verdict: "Strong OLED Value Pick", rival: "asus-zenbook-14-oled-2025", queryName: "Acer Swift Go 14", rivalQueryName: "ASUS Zenbook 14 OLED" },
   // #10
   "framework-laptop-13-2025": { verdict: "Built to Repair and Upgrade", rival: "apple-macbook-air-13-m4", queryName: "Framework Laptop 13", rivalQueryName: "MacBook Air 13" },
   // #10.4, "galaxy book 5 pro" #6.1

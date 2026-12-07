@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Laptop } from "@/lib/types";
 import { formatCAD } from "@/lib/scoring";
+import { monthYearOf, PRICES_RECORDED } from "@/lib/site";
 import { AmazonButton } from "./AmazonButton";
 
 export function AuthorBox({ updated, testBench }: { updated: string; testBench?: string }) {
@@ -65,7 +66,7 @@ export function RetailerButtons({ laptop, button = true }: { laptop: Laptop; but
     <div className="space-y-3">
       {button && <AmazonButton laptop={laptop} size="lg" />}
       <div>
-        <p className="mb-1.5 text-xs font-semibold text-ink-400">Prices we last recorded in Canada</p>
+        <p className="mb-1.5 text-xs font-semibold text-ink-400">Prices we recorded in Canada at time of testing ({monthYearOf(PRICES_RECORDED)}), not re-checked since</p>
         <ul className="divide-y divide-slate-100 rounded-lg border border-line">
           {/* Amazon rows are left out: Amazon prices may only be shown live from its API, and the button above covers Amazon. */}
           {laptop.retailers.filter((r) => !r.name.startsWith("Amazon")).map((r) => (

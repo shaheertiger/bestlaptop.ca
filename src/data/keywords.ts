@@ -297,7 +297,7 @@ function buildKeywords(): KeywordTarget[] {
     ["dell latitude 7450 review", BR("dell")],
     ["dell precision laptop review", BR("dell")],
     ["dell laptop reviews canada", BR("dell")],
-    ["best dell laptop canada", BEST("dell")],
+    ["best dell laptop canada", "/laptop/reviews/dell"],
     // Lenovo
     ["lenovo thinkpad x1 carbon review", M.x1],
     ["thinkpad x1 carbon gen 13 review", M.x1],
