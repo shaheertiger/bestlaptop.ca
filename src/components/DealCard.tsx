@@ -34,7 +34,7 @@ export function DealCard({ deal }: { deal: Deal }) {
       </div>
       <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5 text-sm">
         <span className="flex items-center gap-2">Deal quality <ScoreBadge score={dealQualityScore(deal)} /></span>
-        <a href={amazonLink(l)} target="_blank" rel="nofollow sponsored noopener" className="btn-primary px-4 py-2">View deal</a>
+        <a href={amazonLink(l)} target="_blank" rel="nofollow sponsored noopener" className="btn-primary px-4 py-2">View on Amazon</a>
       </div>
     </article>
   );

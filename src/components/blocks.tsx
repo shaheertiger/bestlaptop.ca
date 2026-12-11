@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Laptop } from "@/lib/types";
-import { formatCAD } from "@/lib/scoring";
 import { amazonLink } from "@/data/amazon";
 
 export function AuthorBox({ updated, testBench }: { updated: string; testBench?: string }) {
@@ -60,23 +59,14 @@ export function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
 
 export function RetailerButtons({ laptop }: { laptop: Laptop }) {
   return (
-    <div className="space-y-2">
-      {laptop.retailers.map((r) => (
-        <a
-          key={r.name}
-          href={amazonLink(laptop)}
-          target="_blank"
-          rel="nofollow sponsored noopener"
-          className={`flex items-center justify-between rounded-lg border px-4 py-3 text-sm transition ${r.inStock ? "border-slate-300 hover:border-brand-400 hover:bg-brand-50" : "border-slate-200 opacity-60"}`}
-        >
-          <span className="font-medium">{r.name}{r.condition && r.condition !== "New" ? ` · ${r.condition}` : ""}</span>
-          <span className="flex items-center gap-2">
-            <span className="font-bold text-ink-900">{formatCAD(r.price)}</span>
-            <span className={`text-xs ${r.inStock ? "text-accent-600" : "text-ink-400"}`}>{r.inStock ? "In stock" : "Out of stock"}</span>
-          </span>
-        </a>
-      ))}
-    </div>
+    <a
+      href={amazonLink(laptop)}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      className="btn-primary flex w-full items-center justify-center px-4 py-3 text-sm"
+    >
+      Check price on Amazon
+    </a>
   );
 }
 

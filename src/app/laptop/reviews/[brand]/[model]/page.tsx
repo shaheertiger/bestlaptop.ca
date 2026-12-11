@@ -141,7 +141,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ brand: 
               </div>
             </div>
             <div className="border-t border-slate-100 bg-slate-50 p-4">
-              <p className="mb-2 text-xs font-bold uppercase text-ink-400">Where to buy (CAD)</p>
+              <p className="mb-2 text-xs font-bold uppercase text-ink-400">Where to buy</p>
               <RetailerButtons laptop={l} />
             </div>
           </div>
