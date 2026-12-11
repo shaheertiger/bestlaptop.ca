@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Laptop } from "@/lib/types";
 import { formatCAD } from "@/lib/scoring";
-import { AFFILIATE_URL } from "@/lib/site";
+import { amazonLink } from "@/data/amazon";
 
 export function AuthorBox({ updated, testBench }: { updated: string; testBench?: string }) {
   return (
@@ -64,7 +64,7 @@ export function RetailerButtons({ laptop }: { laptop: Laptop }) {
       {laptop.retailers.map((r) => (
         <a
           key={r.name}
-          href={AFFILIATE_URL}
+          href={amazonLink(laptop)}
           target="_blank"
           rel="nofollow sponsored noopener"
           className={`flex items-center justify-between rounded-lg border px-4 py-3 text-sm transition ${r.inStock ? "border-slate-300 hover:border-brand-400 hover:bg-brand-50" : "border-slate-200 opacity-60"}`}
